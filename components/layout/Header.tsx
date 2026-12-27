@@ -159,7 +159,7 @@ export function Header() {
   ].filter((item) => isLinkLive(item.href))
 
   // Which items need an account comes from the phone menu's list (lib/menu/layout.ts), so both menus agree.
-  const learnMenuItems = ['my-learning', 'sustainability', 'exodology', 'architecture', 'structural'].flatMap((id) => {
+  const learnMenuItems = ['my-learning', 'journal', 'sustainability', 'exodology', 'architecture', 'structural'].flatMap((id) => {
     const entry = itemById.get(id)
     return entry ? [{ label: entry.label, href: entry.href, requiresAuth: entry.access !== 'open' }] : []
   })
@@ -243,7 +243,7 @@ export function Header() {
               const isActive = pathname === item.href ||
                 (item.name === 'Community' && ((pathname.startsWith('/community') && !pathname.startsWith('/community/projects')) || pathname === '/fishbowl')) ||
                 (item.name === 'Initiatives' && (pathname.startsWith('/initiatives') || pathname.startsWith('/community/projects'))) ||
-                (item.name === 'Learn' && (pathname.startsWith('/learn') || pathname.startsWith('/exodology') || pathname.startsWith('/my/learning')))
+                (item.name === 'Learn' && (pathname.startsWith('/learn') || pathname.startsWith('/exodology') || pathname.startsWith('/my/learning') || pathname.startsWith('/my/journal')))
 
               // Learn gets a hover dropdown with Exodology for logged-in users
               if (item.name === 'Learn') {

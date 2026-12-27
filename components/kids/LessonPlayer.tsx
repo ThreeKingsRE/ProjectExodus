@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { WordMatch } from './story/WordMatch'
+import { LessonNotes } from './GrowBook'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KidsLesson, KidsQuizQuestion } from '@/lib/kids/content'
 import type { BandSlug } from '@/lib/kids/site'
@@ -128,6 +129,7 @@ export function LessonPlayer({ band, topic, topicName, topicEmoji, moduleSlug, t
           )}
           <div ref={body} dangerouslySetInnerHTML={{ __html: lesson.html }} />
           {words && page === lessons.length - 1 && <WordMatch words={words} />}
+          {page === lessons.length - 1 && <LessonNotes title={title} />}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {page > 0 && <button type="button" onClick={() => go(page - 1)} className="kids-big-btn kids-quiet"><E>⬅️</E>Last page</button>}
             <button type="button" onClick={() => earn(lesson.id)} className="kids-big-btn">

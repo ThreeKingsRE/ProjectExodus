@@ -57,6 +57,7 @@ export type CoreTopic =
   | 'zero-waste'
   | 'green-building'
   | 'food-sovereignty'
+  | 'life-skills'
 
 export interface Module {
   id: string

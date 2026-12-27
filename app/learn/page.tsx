@@ -18,7 +18,7 @@ import {
   BookOpen, Calculator, Download, Zap, Leaf,
   GraduationCap, Clock, ChevronRight,
   Lightbulb, Play, FileText, Droplet,
-  Recycle, Home, Sprout, Globe, Lock, Compass, ArrowRight
+  Recycle, Home, Sprout, Globe, Lock, Compass, ArrowRight, Brain
 } from 'lucide-react'
 import Link from 'next/link'
 import type { TopicProgress } from '@/app/api/learn/topic-progress/route'
@@ -122,11 +122,12 @@ export default function LearnPage() {
     { title: 'ZERO WASTE LIVING', desc: 'Practical strategies to minimize waste and live lighter', icon: Recycle, slug: 'zero-waste', color: 'moss', modules: 33 },
     { title: 'GREEN BUILDING', desc: 'Sustainable architecture, materials, and energy efficient design', icon: Home, slug: 'green-building', color: 'ocean', modules: 33 },
     { title: 'FOOD SOVEREIGNTY', desc: 'Local food systems, gardening, and community nutrition', icon: Leaf, slug: 'food-sovereignty', color: 'terra', modules: 33 },
+    { title: 'LIFE SKILLS', desc: 'How you think, decide, earn and grow, with a plan and a private journal', icon: Brain, slug: 'life-skills', color: 'terra', modules: 10 },
   ]
 
   const resourceTypes = [
-    { type: 'Topic textbooks', count: '6', icon: BookOpen, color: 'moss' },
-    { type: 'Chapters per book', count: '33', icon: FileText, color: 'ocean' },
+    { type: 'Topic textbooks', count: '7', icon: BookOpen, color: 'moss' },
+    { type: 'Chapters per book', count: 'Up to 33', icon: FileText, color: 'ocean' },
     { type: 'Calculators', count: '2', icon: Calculator, color: 'terra' }
   ]
 

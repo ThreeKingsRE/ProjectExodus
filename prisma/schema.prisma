@@ -234,6 +234,7 @@ model User {
   meetingReminders          MeetingReminder[]
   menuLayout                Json? // Their arrangement of the phone menu (see lib/menu/layout.ts)
   kidsFamily                KidsFamily?             @relation("KidsGuardian") // Projxodus Kids: the family classroom this grown-up runs
+  journalEntries            JournalEntry[] // My Journal: private to this user only (lib/journal)
 
   @@index([email])
   @@index([role])
@@ -4631,4 +4632,19 @@ model KidAssignment {
 
   @@index([familyId])
   @@index([kidId])
+}
+
+/// My Journal (lib/journal): reflections, intentions, check-ins and the three-month plan. Private to
+/// its owner: no admin page, team view or export reads it, and the text is encrypted at rest.
+model JournalEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  kind      String // "checkin" | "intention" | "reflection" | "plan" | "note"
+  ref       String? // the chapter it was written from, "<topic>/<module>", or null
+  body      String // encrypted (lib/journal/crypto.ts)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }

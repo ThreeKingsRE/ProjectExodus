@@ -556,8 +556,10 @@ export const episodes: WorldEpisodes = {
     lead: 'tess',
     with: ['mo', 'ama'],
     place: 'garden',
+    skill: 'brain-traps',
     pages: [
       { text: 'A box of forks arrived at the cafeteria with a green leaf on the label. It said: compostable, made from plants. "Then they can go in our compost pile," Ama said. Mo was not so sure. "Let\u2019s test it," Mo said. They buried six forks in the school pile and marked the spot.', picture: 'Mo pushing a plant-based fork into a compost pile next to a small flag' },
+      { text: 'Tess thought about why Ama had been so sure. "The label was the first thing we saw, and I believed it too," Tess said. "That\u2019s a brain shortcut." Shortcuts make thinking easier, but the first piece of information we get can pull our thinking too far. One way to catch a shortcut is to look for evidence that could prove you wrong. That is exactly what the buried forks were for.', picture: 'Tess holding the fork box and pointing at the green leaf label, Ama and Mo listening' },
       { text: 'While they waited, Tess read about materials made from living things. Ordinary plastic comes from oil and natural gas. Bioplastics come from plants instead. Many forks and cups are made of PLA, a plastic made mostly from corn starch or sugarcane.', picture: 'A drawing: a corn plant and sugarcane with arrows to a fork' },
       { text: 'Two words got mixed up a lot, so Tess wrote them big. Bio-based is about where a material comes from: plants. Biodegradable is about how it ends: tiny living things can break it down. A material can be one, both or neither. Some plant-based plastics act just like regular plastic and never break down.', picture: 'Two big cards on the wall: bio-based (start) and biodegradable (end)' },
       { text: 'After eight weeks, they dug up the forks. The apple cores were gone, the leaves were dark crumbs, and the forks looked brand new. Mo was not surprised. Many compostable plastics need the high heat and air of a big industrial compost site. They don\u2019t break down in a backyard pile.', picture: 'Six clean forks lying on dark compost, the friends looking closely' },
@@ -578,12 +580,15 @@ export const episodes: WorldEpisodes = {
       { claim: 'PLA bioplastics are most often made from sugarcane or corn starch.', source: 'https://ask.ifas.ufl.edu/publication/FR418' },
       { claim: 'Bio-based plastics are not necessarily biodegradable.', source: 'https://ask.ifas.ufl.edu/publication/FR418' },
       { claim: 'Compostable bioplastics such as PLA need the high heat and oxygen of industrial composting facilities and will not compost in a home compost heap.', source: 'https://ask.ifas.ufl.edu/publication/FR418' },
+      { claim: 'Heuristics are mental shortcuts that make thinking easier but can lead to cognitive biases; anchoring is the tendency to be overly influenced by the first piece of information we receive.', source: 'https://emilms.fema.gov/is_0242c/groups/18.html' },
+      { claim: 'To guard against confirmation bias, we can stay open to evidence that is not consistent with what we already believe.', source: 'https://ethicsunwrapped.utexas.edu/glossary/confirmation-bias' },
     ],
     quiz: [
       { question: 'What is PLA usually made from?', options: ['Oil', 'Corn starch or sugarcane', 'Sand', 'Metal'], correctIndex: 1, explanation: 'PLA is a plastic made mostly from plant sugars.' },
       { question: 'What does bio-based mean?', options: ['It breaks down in a week', 'It is made from plants or living things', 'It is made of metal', 'It is recycled'], correctIndex: 1, explanation: 'Bio-based is about where a material comes from.' },
       { question: 'Why didn\u2019t the forks break down in the school pile?', options: ['The pile was too wet', 'They need the high heat of an industrial compost site', 'Worms ate them', 'They were made of glass'], correctIndex: 1, explanation: 'Many compostable plastics only break down in industrial facilities.' },
       { question: 'What did the friends decide came first?', options: ['Buying more forks', 'Reduce and reuse', 'Burning trash', 'Using only paper'], correctIndex: 1, explanation: 'Reusing metal forks beat buying any single-use fork.' },
+      { question: 'What brain shortcut did Tess spot?', options: ['Believing the first thing they saw, the label', 'Counting too slowly', 'Forgetting where the forks were', 'Asking too many questions'], correctIndex: 0, explanation: 'The first piece of information can pull our thinking too far, so they tested it.' },
     ],
   },
   'product-lifecycle': {
@@ -697,6 +702,7 @@ export const episodes: WorldEpisodes = {
     lead: 'tess',
     with: ['kai', 'juni', 'rio'],
     place: 'fix-it-shed',
+    skill: 'choosing-well',
     pages: [
       { text: 'The share table worked, but some students wanted to take leftover apple slices home. That meant containers. "Let\u2019s not swap one problem for another," Tess said. So the friends set up a test at the Fix-It Shed with four choices: a glass jar, a steel tin, a paper box and a compostable cup.', picture: 'Four containers lined up on the workbench with paper labels' },
       { text: 'Kai wrote the jobs a food container has to do. It has to keep out air and water. It has to be safe to touch food. It has to be strong enough not to break and light enough to carry. These are called material properties, the things a material can and cannot do.', picture: 'Kai writing a list of four jobs on the chalkboard' },
@@ -704,7 +710,7 @@ export const episodes: WorldEpisodes = {
       { text: 'The compostable cup had a catch, and the friends already knew it from the fork test. Many compostable plastics only break down with the high heat of an industrial compost site, and Willow Bend did not have one. Some plant-based plastics never break down at all.', picture: 'The jar with the clean test fork on the shelf next to the compostable cup' },
       { text: 'Rio checked how often each material gets recycled. In one recent year, about 31 percent of glass containers in the country were recycled, and about half of aluminum drink cans. Plastic containers and packaging were only about 14 percent. "Every choice has a trade-off," Rio said, "a good side and a downside."', picture: 'Rio\u2019s notebook with three bars of different heights' },
       { text: 'Then Tess picked up the glass jar. "This jar could be used a hundred times," she said. "That cup gets used once." The biggest difference usually comes from reuse, not from the material. A jar used again and again beats a cup used once, whatever the cup is made of.', picture: 'Tess holding the glass jar up to the light, the cup on the bench' },
-      { text: 'The friends made three questions for every choice. Will we use it many times? Can it be recycled or composted here? Do we really need it at all? In the end, they set up a shelf of clean jars that students could take home and bring back. Neighbors had dozens of extra jars, and they were glad to share.', picture: 'A wooden shelf of clean glass jars by the cafeteria door with a sign that says take one, bring one back' },
+      { text: 'Tess called this choosing well: list your choices, think about what each one would lead to, then pick. So the friends made three questions for every choice. Will we use it many times? Can it be recycled or composted here? Do we really need it at all? In the end, they set up a shelf of clean jars that students could take home and bring back. Neighbors gladly shared dozens of extra jars, and in a month the friends would count how many came back to see if the choice worked.', picture: 'A wooden shelf of clean glass jars by the cafeteria door with a sign that says take one, bring one back' },
     ],
     bigIdea: 'No material is perfect, so the best choice is usually the one you can reuse many times, or skip if you don\u2019t need it.',
     words: [
@@ -719,12 +725,14 @@ export const episodes: WorldEpisodes = {
       { claim: 'Bio-based plastics are not necessarily biodegradable, and compostable plastics such as PLA need the high heat and oxygen of industrial composting facilities.', source: 'https://ask.ifas.ufl.edu/publication/FR418' },
       { claim: 'In 2018, about 31.3 percent of glass containers, 50.4 percent of aluminum beverage cans and 13.6 percent of plastic containers and packaging were recycled.', source: 'https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/containers-and-packaging-product-specific' },
       { claim: 'EPA suggests reusing items such as cloth grocery bags and containers to prevent waste.', source: 'https://www.epa.gov/recycle/reducing-and-reusing-basics' },
+      { claim: 'A decision-making process includes identifying the alternatives, weighing the evidence for each, choosing, and then reviewing the decision and its results.', source: 'https://umassd.edu/fycm/decision-making/process' },
     ],
     quiz: [
       { question: 'What are material properties?', options: ['The price of a material', 'What a material can and cannot do', 'Who owns a material', 'The color of a material'], correctIndex: 1, explanation: 'Properties are things like strength, weight and keeping out water.' },
       { question: 'Why did the compostable cup not suit Willow Bend?', options: ['It was too heavy', 'It needs an industrial compost site, and the town had none', 'It broke right away', 'It was made of glass'], correctIndex: 1, explanation: 'Many compostable plastics only break down at special high-heat sites.' },
       { question: 'What is a trade-off?', options: ['A swap at the market', 'Choosing one good thing means accepting a downside', 'A free gift', 'A broken container'], correctIndex: 1, explanation: 'Every material has a good side and a downside.' },
       { question: 'According to Tess, what usually makes the biggest difference?', options: ['The color', 'Reuse', 'The brand', 'The size of the label'], correctIndex: 1, explanation: 'A jar used a hundred times beats a cup used once.' },
+      { question: 'What did Tess call choosing well?', options: ['Picking the first container you see', 'Listing your choices and thinking about what each one would lead to', 'Buying the newest one', 'Letting someone else decide'], correctIndex: 1, explanation: 'Choosing well means comparing choices and where they lead, then checking later if it worked.' },
     ],
   },
   'sharing-economy': {
@@ -733,12 +741,14 @@ export const episodes: WorldEpisodes = {
     lead: 'tess',
     with: ['ama', 'juni', 'kai', 'nana-esi'],
     place: 'depot',
+    skill: 'money-smarts',
     callback: 'Ama had been lending Nana Esi\u2019s garden tools up and down Maple Street since she was eight, so a library of things felt like an old habit.',
     pages: [
       { text: 'The tool pegboard at the Fix-It Shed had a waiting list. Ama\u2019s idea from the repair day was growing. "What if we lent out more than tools?" she asked. The librarian at the old train depot had been listening. "We have empty shelves in the back room," the librarian said.', picture: 'The librarian showing Tess and Ama a room of empty shelves at the depot' },
       { text: 'Juni thought about a drill. Many families who own one use it only now and then, and the rest of the time it sits in a drawer. Multiply that by every home in town, and you get a mountain of things that mostly sit still. The time a thing spends unused is called idle capacity.', picture: 'A drawing of many drills sitting in many drawers, one drill being used' },
       { text: 'Getting what you need by sharing, borrowing, renting or swapping is called the sharing economy. When one shared drill does the work of twenty, nineteen drills never need to be made. That means less mining, fewer factories and fewer trucks. Shared things are often looked after and repaired, so they last longer too.', picture: 'One drill in the middle of a circle of smiling neighbors passing it around' },
       { text: 'Before they filled the shelves, the friends asked people what they would borrow. The answers surprised them. A tent for one camping trip a year. A big pot for family dinners. Costumes for the school play. Kai wrote each idea on a card.', picture: 'Kai sorting a pile of index cards into stacks on a library table' },
+      { text: 'Ama\u2019s family had been saving up for a tent for their one camping trip each year. Borrowing the library tent meant that money could stay in their savings jar for something they needed more. Nana Esi had taught Ama a money habit: before you spend, ask if you need it, if you could borrow it, and what else that money could do. Setting a savings goal, tracking it, and comparing choices before you decide are skills kids can start practicing early. "Borrowing first is good for the planet and for the savings jar," Ama said.', picture: 'Ama putting coins back into a jar labeled Savings, a borrowed tent bag at her feet' },
       { text: 'On opening day, the back room held a ladder, two drills, a tent, three big pots, a sewing machine and a box of costumes. Each item had a tag with space for the borrower\u2019s name and the day it was due back. Nana Esi borrowed the sewing machine first.', picture: 'Shelves with a tent, pots and a sewing machine, each with a paper tag, Nana Esi carrying the machine' },
       { text: 'Juni brought a puzzle to the next meeting. One study of ride-hailing trips found that about 47 percent of them replaced a bus ride, a carpool, a walk or a bike ride. Those trips added cars to the road instead of taking them away. "So sharing isn\u2019t always greener," Juni said. "It helps most when it really replaces buying something new."', picture: 'Juni showing a simple chart to the friends at the depot table' },
       { text: 'Kai made a rule for the library: only add things people would otherwise buy and hardly use. By the end of the month, people had borrowed things 40 times. Tess wrote Library of Things on the Town Ideas page and drew a star next to it.', picture: 'Tess drawing a star in the notebook, the busy library shelves behind her' },
@@ -754,12 +764,14 @@ export const episodes: WorldEpisodes = {
     facts: [
       { claim: 'EPA suggests borrowing, renting or sharing items that are used infrequently, like tools or furniture.', source: 'https://www.epa.gov/recycle/reducing-and-reusing-basics' },
       { claim: 'A study found about 47 percent of ride-hailing trips replaced public transit, carpool, walking or cycling trips, leading to additional vehicle miles traveled.', source: 'https://www.ucdavis.edu/news/half-uber-lyft-trips-replace-more-sustainable-options' },
+      { claim: 'Kids can build saving skills by setting savings goals, tracking their savings, and gathering and comparing facts before making a decision.', source: 'https://www.consumerfinance.gov/about-us/blog/toddlers-to-teens-how-to-kick-start-your-childs-saving-habits' },
     ],
     quiz: [
       { question: 'What is idle capacity?', options: ['A full battery', 'The time a thing spends sitting unused', 'A kind of library', 'A fast car'], correctIndex: 1, explanation: 'Idle capacity is time a thing sits unused, like a drill in a drawer.' },
       { question: 'Why does sharing one drill help?', options: ['It makes drills heavier', 'Fewer drills need to be made', 'It costs more', 'Drills work better alone'], correctIndex: 1, explanation: 'One shared drill can do the work of many owned ones.' },
       { question: 'What did the study about ride-hailing trips find?', options: ['Every trip took a car off the road', 'Many trips replaced a bus, a walk or a bike ride', 'Nobody used them', 'They replaced airplanes'], correctIndex: 1, explanation: 'About 47 percent replaced greener ways to travel, adding cars to the road.' },
       { question: 'What was Kai\u2019s rule for the library?', options: ['Only add things people would otherwise buy and hardly use', 'Only add books', 'Only add new things', 'Only lend on Sundays'], correctIndex: 0, explanation: 'Sharing helps most when it replaces buying.' },
+      { question: 'How did borrowing the tent help Ama\u2019s family?', options: ['Their money stayed in savings for something they needed more', 'They had to pay twice', 'They bought two tents', 'It did not help at all'], correctIndex: 0, explanation: 'Borrowing first let the family keep saving for something more important.' },
     ],
   },
   'waste-to-energy': {

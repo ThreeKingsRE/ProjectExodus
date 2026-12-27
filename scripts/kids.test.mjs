@@ -101,6 +101,6 @@ test('story chapters render as lessons, guides and picture books', async () => {
   assert.equal(book.pages.length, e.pages.length)
   assert.equal(book.shelf, 'sprouts')
   const g = r.storyGuide(e, 'l1', 20)
-  assert.deepEqual(g.bigIdeas, [e.bigIdea])
+  assert.equal(g.bigIdeas[0], e.bigIdea)
   assert.equal(g.ask[0], e.tellBack)
 })

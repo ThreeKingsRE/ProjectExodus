@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import {
-  ChevronDown, Compass, Droplet, GraduationCap, Grid3x3, HardHat, Home, Landmark, LayoutDashboard,
+  Brain, NotebookPen, ChevronDown, Compass, Droplet, GraduationCap, Grid3x3, HardHat, Home, Landmark, LayoutDashboard,
   Leaf, Map, Newspaper, Recycle, RotateCcw, Sprout, Target, Wheat, Zap, type LucideIcon,
 } from 'lucide-react'
 import { enterExodologyDemo, isExodologyDemo } from '@/lib/exodology/demo'
@@ -110,6 +110,7 @@ const BOOK_LOOK: Record<string, Look> = {
   'regenerative-agriculture': { icon: Sprout, ink: 'text-lime-600', band: 'from-lime-300/70 via-green-500/60 to-emerald-600/50', bar: 'bg-lime-600', art: 'pages' },
   'zero-waste': { icon: Recycle, ink: 'text-emerald-500', band: 'from-emerald-300/70 via-teal-500/60 to-green-600/50', bar: 'bg-emerald-500', art: 'pages' },
   'green-building': { icon: Home, ink: 'text-green-600', band: 'from-green-300/70 via-emerald-500/60 to-teal-600/50', bar: 'bg-green-600', art: 'pages' },
+  'life-skills': { icon: Brain, ink: 'text-violet-500', band: 'from-violet-300/70 via-purple-500/60 to-amber-500/50', bar: 'bg-violet-500', art: 'pages' },
   'food-sovereignty': { icon: Wheat, ink: 'text-orange-500', band: 'from-orange-300/70 via-amber-500/60 to-lime-600/50', bar: 'bg-orange-500', art: 'pages' },
 }
 export const ARCH_LOOK: Look = { icon: Landmark, ink: 'text-amber-600', band: 'from-stone-300/70 via-amber-600/50 to-orange-500/50', bar: 'bg-amber-600', art: 'arches' }
@@ -209,6 +210,7 @@ export function BannerArt({ art }: { art: Look['art'] }) {
 
 const AREAS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: '/my/learning', label: 'My Learning', icon: LayoutDashboard },
+  { href: '/my/journal', label: 'My Journal', icon: NotebookPen },
   { href: '/exodology', label: 'Exodology', icon: GraduationCap },
   { href: '/learn', label: 'Library', icon: Leaf },
   { href: '/architecture', label: 'Architecture', icon: Landmark },

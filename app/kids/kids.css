@@ -223,3 +223,6 @@ html:has(.kids-site), html:has(.kids-site) body { overflow-x: clip; }
 .kids-story .kids-draw-it p { font-size: .95em; line-height: 1.5; margin: 0; }
 .kids-story .kids-draw-it .kids-draw-it-label { font-weight: 900; margin-bottom: .25rem; }
 @media print { .kids-story .kids-draw-it { min-height: 8rem; } }
+.kids-story .kids-superpower { border: 2px solid var(--border); border-radius: 1rem; padding: .75rem 1rem; margin: 1rem 0; background: var(--card); }
+.kids-story .kids-superpower p { margin: 0; }
+.kids-story .kids-superpower .kids-superpower-label { font-weight: 900; margin-bottom: .25rem; }

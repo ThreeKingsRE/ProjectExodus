@@ -152,6 +152,7 @@ export const episodes: WorldEpisodes = {
   },
   'water-conservation': {
     module: 'water-conservation',
+    skill: 'brain-traps',
     title: 'The Overnight Meter',
     lead: 'rio',
     with: ['juni', 'kai', 'mo'],
@@ -162,6 +163,7 @@ export const episodes: WorldEpisodes = {
       { text: 'Small leaks add up because they never take a break. In the average home, leaks can waste about 9,400 gallons of water a year. That is about 180 gallons a week, all going down the drain while no one is looking.', picture: 'A single drip falling from a tap, with a tally of buckets drawn beside it' },
       { text: 'Step two was the clever part. The custodian showed them the school\u2019s water meter, which counts every gallon that comes in. Rio wrote down the number at the end of the school day. Mo came back with Rio\u2019s mom at 7 the next morning to read it again, before anyone had used a tap.', picture: 'The custodian, Rio and Mo looking at a water meter in a utility room' },
       { text: 'The number had gone up overnight, even though the building was empty. "That means water is leaking somewhere," Rio said. The fountain and the hissing toilet were the first suspects. The custodian put in work orders to fix both that week.', picture: 'A notebook with two meter readings, the second one higher, circled' },
+      { text: 'After the fixes, Kai wanted to call the audit done. Rio wasn\u2019t sure. "We found what we expected, so it feels like the whole answer," Rio said. "That could be a brain trap." The trap is called confirmation bias: noticing mostly what fits what you already think. So they read the meter one more night. It still crept up a little, and Mo traced it to a dripping outdoor faucet by the garden.', picture: 'Mo kneeling by a dripping outdoor faucet near the school garden, Rio and Kai with the notebook' },
       { text: 'Outside matters too. On average, watering yards and gardens is more than 30 percent of a home\u2019s water use, and in dry places it can be much more. The friends listed outdoor ideas: water early in the morning, use mulch, choose plants that need little extra water, and use drip lines and rain barrels.', picture: 'A school garden with mulch around plants and a rain barrel by the wall' },
       { text: 'Kai found one more big saver. A family that swaps old toilets for efficient ones can save about 13,000 gallons a year. Rio smiled at the list. "One person turning off a tap is small. A whole town doing all of this is big." They took the results to the principal, and then added them to the town hall notes.', picture: 'The friends handing a neat report to the principal in the school office' },
     ],
@@ -178,12 +180,14 @@ export const episodes: WorldEpisodes = {
       { claim: 'Outdoor water use is more than 30 percent of household water use on average, and up to about 60 percent in dry regions.', source: 'https://www.epa.gov/watersense/statistics-and-facts' },
       { claim: 'Replacing old toilets with efficient labeled models can save the average family about 13,000 gallons a year.', source: 'https://www.epa.gov/watersense/statistics-and-facts' },
       { claim: 'Avoid watering at midday, when the sun can evaporate water before the soil absorbs it.', source: 'https://www.epa.gov/sites/default/files/2018-05/documents/ws-outdoors-microirrigation-homeownerguide.pdf' },
+      { claim: 'Confirmation bias is the tendency to seek out information that supports the views we already hold and to read evidence in ways that fit what we expect.', source: 'https://ethicsunwrapped.utexas.edu/glossary/confirmation-bias' },
     ],
     quiz: [
       { question: 'What did it mean when the school\u2019s meter number went up overnight?', options: ['The meter was broken', 'Water was leaking somewhere', 'It rained', 'Someone painted it'], correctIndex: 1, explanation: 'No one used water overnight, so the extra water had to be a leak.' },
       { question: 'About how much water can leaks waste in an average home each year?', options: ['About 94 gallons', 'About 940 gallons', 'About 9,400 gallons', 'About 94,000 gallons'], correctIndex: 2, explanation: 'Household leaks can waste about 9,400 gallons a year.' },
       { question: 'Which is a good outdoor water-saving idea?', options: ['Water at noon', 'Hose off the sidewalk', 'Use mulch and water early in the morning', 'Leave the sprinkler on all night'], correctIndex: 2, explanation: 'Mulch keeps soil moist, and morning water does not dry up as fast.' },
       { question: 'How much can a family save each year with efficient toilets?', options: ['About 13 gallons', 'About 130 gallons', 'About 13,000 gallons', 'Nothing'], correctIndex: 2, explanation: 'Efficient toilets can save a family about 13,000 gallons a year.' },
+      { question: 'Why did Rio want to read the meter one more night?', options: ['Finding what you expected can feel like the whole answer, so it was worth checking', 'The meter was new', 'To break the meter', 'It was raining'], correctIndex: 0, explanation: 'Spotting a brain trap means checking again instead of stopping at the first answer.' },
     ],
   },
   'groundwater-management': {
@@ -725,6 +729,7 @@ export const episodes: WorldEpisodes = {
   },
   'watershed-protection': {
     module: 'watershed-protection',
+    skill: 'map-thinking',
     title: 'Our Watershed Address',
     lead: 'rio',
     with: ['kai', 'ama', 'mo'],
@@ -733,6 +738,7 @@ export const episodes: WorldEpisodes = {
       { text: 'Rio had a new question for the friends. "Everyone has a street address. But what is our water address?" Kai grinned and unrolled a big map of the hills around Willow Bend. A watershed is all the land that drains its streams and rain to one place. "So our water address is the Willow Creek watershed," Rio said. "Every drop that falls here ends up in the creek."', picture: 'Kai unrolling a large hill map on a picnic table by the creek' },
       { text: 'They traced the edges of the watershed with a pencil. High ridges and hills that separate two watersheds are called the drainage divide. Rain that falls on one side of Hilltop Park flows to Willow Creek. Rain that falls on the far side flows somewhere else. "It\u2019s like the roof of a house," Ama said. "Rain on each side goes down a different gutter."', picture: 'A pencil line along the tops of the hills on the map, arrows pointing down each side' },
       { text: 'Then they followed the creek downhill. Willow Creek flows into the Big River, and the Big River flows on toward the sea. Larger watersheds hold many smaller ones, like twigs joining branches on a tree. "So what we do here travels a long way," Mo said. That meant the creek project mattered to towns the friends had never seen.', picture: 'A map showing small streams joining Willow Creek, the creek joining the Big River, the river reaching the sea' },
+      { text: 'Ama pointed to the oldest streets on the map. They hugged the creek and the bank of the Big River. "That\u2019s map thinking," Kai said. "Where a place is helps explain how people live there." The first families needed water to drink and to grow crops, and the river carried boats, so they built close to it. Some of the world\u2019s earliest civilizations grew up in river valleys too, like the Tigris and Euphrates. Now the town that grew beside the creek gets to care for it.', picture: 'Ama\u2019s finger on the oldest streets of the map, curving along the creek and the river' },
       { text: 'Every stream reflects the land around it. Forests let much of the rain soak in, so the water stays clear and cool. Bare or paved land sends more rain running off, so the water gets muddier and warmer. Floods get bigger in watersheds where more land is covered with hard surfaces. Fertilizer that washes into the water can feed big blooms of algae.', picture: 'Two streams side by side, one beside a forest and clear, one beside a bare field and muddy' },
       { text: 'Rio walked the friends to a bend where the creek bank was bare and crumbling. Mo knew what helped. A riparian buffer is a strip of trees and shrubs planted along a stream. It protects the soil on the banks, traps mud and chemicals before they reach the water, and shades the stream. "And we know how to plant," Ama said.', picture: 'A bare, crumbling creek bank, with a sketch beside it of the same bank full of young shrubs' },
       { text: 'But the bend was on the edge of a neighbor\u2019s land, so they went to ask. The neighbor liked fishing there and wanted to keep a path open to the water. So they planned the buffer with a gap for the path. The town water office gave them young native shrubs, and in a cold, damp week, the friends and the neighbor planted them together.', picture: 'The friends and a neighbor planting small shrubs along a creek bank, a narrow path left open to the water' },
@@ -750,12 +756,14 @@ export const episodes: WorldEpisodes = {
       { claim: 'A watershed is an area of land that drains all the streams and rainfall to a common outlet; ridges and hills that separate two watersheds are the drainage divide; larger watersheds contain many smaller watersheds; floods become larger in watersheds where impervious surfaces increase.', source: 'https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins' },
       { claim: 'A riparian forest buffer is a corridor of trees and/or shrubs planted next to a stream; it protects near-stream soils, traps chemicals or sediment from nearby land, and provides shade.', source: 'https://www.nrcs.usda.gov/conservation-basics/land/forests/agroforestry-systems/riparian-forest-buffer' },
       { claim: 'Excess nutrients such as nitrogen and phosphorus fuel algal blooms in natural waters.', source: 'https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water' },
+      { claim: 'Some of the earliest civilizations arose in river valleys, such as the Tigris-Euphrates valley and later the Yellow River valley in China.', source: 'https://whfua.history.ucla.edu/units/three/landscape/Era03_landscape3.php' },
     ],
     quiz: [
       { question: 'What is a watershed?', options: ['A shed for storing water', 'All the land that drains its rain and streams to one place', 'A kind of fish', 'A water tower'], correctIndex: 1, explanation: 'A watershed is the land area that drains to a common outlet.' },
       { question: 'What separates one watershed from the next?', options: ['A fence', 'A drainage divide of high ground', 'A road sign', 'A storm drain'], correctIndex: 1, explanation: 'Ridges and hills form the divide between watersheds.' },
       { question: 'What does a riparian buffer do?', options: ['Paves the bank', 'Protects the banks, traps mud and chemicals, and shades the stream', 'Pumps water out', 'Makes the creek saltier'], correctIndex: 1, explanation: 'Trees and shrubs along a stream protect soil and filter what washes in.' },
       { question: 'Why did the friends leave a gap in the planting?', options: ['They ran out of shrubs', 'The neighbor wanted to keep a path to the water', 'Shrubs cannot grow there', 'To let the bank crumble'], correctIndex: 1, explanation: 'They planned the buffer with the neighbor, so it fit how the neighbor uses the land.' },
+      { question: 'Why did Willow Bend\u2019s oldest streets grow up along the creek and the river?', options: ['People needed water to drink and grow crops', 'The hills were too sunny', 'A map told them to', 'There was a rule'], correctIndex: 0, explanation: 'Where a place is helps explain how people live there.' },
     ],
   },
   'traditional-water-harvesting': {
@@ -1047,6 +1055,7 @@ export const episodes: WorldEpisodes = {
   },
   'water-future-masterclass': {
     module: 'water-future-masterclass',
+    skill: 'look-back-plan',
     title: 'Four Futures for Willow Creek',
     lead: 'rio',
     with: ['juni', 'mo', 'tess', 'kai', 'ama', 'nana-esi', 'sprout'],
@@ -1055,11 +1064,12 @@ export const episodes: WorldEpisodes = {
     pages: [
       { text: 'A year after the muddy morning on the bridge, the town council gave the friends the whole evening. The town hall was full. Neighbors from Maple Street came, and so did Farmer Hartley, the custodian, the plant operator and the fishing family. Rio opened the notebook to the first page and read the question out loud. Where does all this rain come from, and what does it bring with it?', picture: 'A full town hall meeting room, the six friends at the front, Rio holding up an old notebook' },
       { text: 'Rio started with what they had learned. Hard roofs and streets send rain rushing to the creek, so a city block can make more than five times the runoff of the same size woods. Rain gardens soak up about 30 percent more water than lawn. Three now grow on Maple Street, and four more neighbors have asked for one. Leaks found and fixed at the school, the shed and under the street were saving thousands of gallons.', picture: 'Kai holding up the Maple Street map, now covered with green circles and blue arrows' },
+      { text: 'Then Rio looked back, using four questions from the notebook. We started with one muddy morning and one question. We want a creek that runs clear, even after storms. What helped was neighbors saying yes and testing every month. What got in the way: some drains still carry litter, and some streets have no room for a rain garden.', picture: 'Rio reading from a notebook page with four questions and short answers under each' },
       { text: 'Then Juni explained the hard part. Nobody can know the future for sure. So water planners do not make one guess. They tell several possible stories about the future, called scenarios, and compare them. The big forces that push the future one way or another are called drivers. Population, climate, how towns are built, new tools and the choices people make are all drivers.', picture: 'Juni at a whiteboard writing the word drivers with five arrows pointing out' },
       { text: 'The friends had written four stories for Willow Creek. In the first, the town keeps the same habits, and the creek runs brown after every storm. In the second, the town buys lots of new gadgets, but some neighborhoods are left out. In the third, the town plans water together: rain gardens on every block, recycled water on the ball fields, the wetland at Hartley Farm restored. Tess read the fourth, the hardest one, gently. It was a future where nobody worked together, and the creek had the hardest time of all.', picture: 'Four poster boards in a row, each with a small drawing of the creek in a different future' },
       { text: 'Then Mo asked the room a question. "Which choices make the third story more likely?" People called out answers: fix old pipes before they break, keep the hills green, and test the creek every month. Ama added one more. "Ask the people a choice affects before deciding it." Nana Esi nodded from the second row.', picture: 'Neighbors raising hands across the room while Mo writes their ideas on a big sheet' },
       { text: 'At the end, the council agreed on three things together. The rain garden rule would start with town projects. The school would test using recycled water for its fields. And the friends\u2019 creek readings would become a monthly report that anyone could read. It wasn\u2019t everything, but every piece pointed toward the third story.', picture: 'Council members raising their hands in a vote, the friends smiling in the front row' },
-      { text: 'Back home on the porch, Sprout the sapling had grown two new leaves over the winter. "What will the creek be like when you\u2019re sixteen?" Sprout asked. Rio thought about the four stories. "It depends on what we all choose," Rio said. "But I know which story I\u2019m working on." Sprout seemed to stand a little taller in the pot.', picture: 'Rio sitting on the porch steps beside Sprout the sapling in their pot, the evening light soft' },
+      { text: 'Back home on the porch, Sprout the sapling had grown two new leaves over the winter. "What will the creek be like when you\u2019re sixteen?" Sprout asked. Rio thought about the four stories. "It depends on what we all choose," Rio said. "But I know which story I\u2019m working on." Sprout seemed to stand a little taller in the pot, and before bed Rio wrote one next step under the four answers: meet the neighbors on the streets with no room for a rain garden and ask what would work for them.', picture: 'Rio sitting on the porch steps beside Sprout the sapling in their pot, the evening light soft' },
     ],
     bigIdea: 'No one can predict the future of water, but comparing possible futures helps a town see which choices, made together, lead to a healthy creek.',
     words: [
@@ -1074,12 +1084,14 @@ export const episodes: WorldEpisodes = {
       { claim: 'Rain gardens soak up 30 percent more water than an equivalent patch of lawn.', source: 'https://extension.psu.edu/an-introduction-to-rain-gardens' },
       { claim: 'Recycled water is used for landscape irrigation and is a reliable supply that can reduce the impacts of drought.', source: 'https://www.epa.gov/waterreuse/basic-information-about-water-reuse' },
       { claim: 'The average family can waste 9,400 gallons a year from household leaks.', source: 'https://www.epa.gov/watersense/statistics-and-facts' },
+      { claim: 'A goal-planning activity from the American Psychological Association has four steps, Wish, Outcome, Obstacle and Plan, and asks for a plan to deal with the main obstacle, written as When... then...', source: 'https://www.apa.org/ed/precollege/topss/lessons/activities/activity-wish-outcome-obstacle-plan.pdf' },
     ],
     quiz: [
       { question: 'What is a scenario?', options: ['An exact prediction', 'A possible story about the future that helps people plan', 'A kind of rain garden', 'A town rule'], correctIndex: 1, explanation: 'Planners compare several scenarios because the future is uncertain.' },
       { question: 'Which of these is a driver of water\u2019s future?', options: ['Population', 'The color of a house', 'A favorite song', 'The day of the week'], correctIndex: 0, explanation: 'Population, climate, how towns are built, tools and choices are all drivers.' },
       { question: 'Why don\u2019t water planners make just one guess about the future?', options: ['Guessing is not allowed', 'The future is uncertain, so comparing several stories shows which choices matter', 'One guess is always right', 'They don\u2019t plan at all'], correctIndex: 1, explanation: 'Comparing futures helps people see which choices make a difference.' },
       { question: 'What did the council agree on at the end?', options: ['Nothing', 'To pave the creek', 'Rain gardens on town projects, testing recycled water at the school, and a monthly creek report', 'To stop testing the creek'], correctIndex: 2, explanation: 'Each choice pointed toward the healthiest future.' },
+      { question: 'When Rio looked back, which questions helped?', options: ['Where we started, where we want to be, what helped and what got in the way', 'Who was right and who was wrong', 'How fast we can finish', 'Which friend worked hardest'], correctIndex: 0, explanation: 'Looking back shows where you are, so you can pick one next step.' },
     ],
   },
 }

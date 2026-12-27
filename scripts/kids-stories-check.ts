@@ -22,7 +22,7 @@ export function fkGrade(text: string) {
 
 let problems = 0, count = 0
 const fail = (where: string, msg: string) => { problems++; console.log(`  ${where}: ${msg}`) }
-for (const t of TOPICS) {
+for (const t of TOPICS.filter(x => x.id !== 'life-skills')) { // Life Skills lives inside the stories, not as its own world
   if (world && t.id !== world) continue
   for (const b of ['sprouts', 'trailblazers'] as const) {
     if (band && b !== band) continue

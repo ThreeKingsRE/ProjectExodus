@@ -5,6 +5,7 @@
  */
 import type { StoryBand, StoryEpisode } from './types'
 import { CAST, PLACES } from './cast'
+import { SKILLS } from './skills'
 import type { GuideLesson } from '../guide-build'
 import type { KidsBook, SceneArt } from '../library/types'
 
@@ -25,6 +26,10 @@ export function storyHtml(e: StoryEpisode): string {
     out.push(`<p>${esc(p.text)}</p></div>`)
   }
   out.push(`<div class="chapter-summary"><h3>The big idea</h3><p>${esc(e.bigIdea)}</p></div>`)
+  if (e.skill && SKILLS[e.skill]) {
+    const k = SKILLS[e.skill]
+    out.push(`<div class="kids-superpower"><p class="kids-superpower-label">${k.emoji} Thinking superpower: ${esc(k.name)}</p><p>${esc(k.kid)}</p></div>`)
+  }
   if (e.words.length) out.push(`<h3>Words to know</h3><ul>${e.words.map(w => `<li><strong>${esc(w.word)}</strong>: ${esc(w.meaning)}</li>`).join('')}</ul>`)
   out.push(`<div class="reflection-question"><p>${esc(e.tellBack)}</p></div>`)
   out.push(`<div class="activity-box"><h4>${esc(e.tryIt.title)}</h4><ol>${e.tryIt.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`)
@@ -44,7 +49,7 @@ export function storyGuide(e: StoryEpisode, lessonId: string, minutes: number): 
     title: e.title,
     minutes,
     parts,
-    bigIdeas: [e.bigIdea],
+    bigIdeas: e.skill && SKILLS[e.skill] ? [e.bigIdea, `Thinking superpower: ${SKILLS[e.skill].name}. ${SKILLS[e.skill].kid}`] : [e.bigIdea],
     words: e.words.map(w => `${w.word} (${w.meaning})`),
     wonder: [],
     activities: [e.tryIt],

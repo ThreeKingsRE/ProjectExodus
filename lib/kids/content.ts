@@ -13,8 +13,14 @@ import { storyEpisode } from '@/data/kids-stories'
 import { storyGuide, storyHtml, storyQuiz } from './story/render'
 import type { StoryBand } from './story/types'
 
+/**
+ * The six worlds kids explore. The main site's Life Skills book isn't one of them: on the kids site
+ * those skills live inside the Willow Bend stories as "thinking superpowers" (lib/kids/story/skills.ts).
+ */
+export type KidsWorld = Exclude<CoreTopic, 'life-skills'>
+
 /** Kid-facing names and colors for each book, so the shelf reads like a playground map. */
-export const KIDS_TOPIC_LOOK: Record<CoreTopic, { name: string; emoji: string; tagline: string; tone: 'moss' | 'ocean' | 'terra' }> = {
+export const KIDS_TOPIC_LOOK: Record<KidsWorld, { name: string; emoji: string; tagline: string; tone: 'moss' | 'ocean' | 'terra' }> = {
   'renewable-energy': { name: 'Sun & Wind Power', emoji: '☀️', tagline: 'Catch sunshine and wind to light up homes', tone: 'moss' },
   'water-systems': { name: 'Water Wonders', emoji: '💧', tagline: 'Where water comes from and how we keep it clean', tone: 'ocean' },
   'regenerative-agriculture': { name: 'Healthy Soil', emoji: '🪱', tagline: 'Worms, roots and farms that heal the land', tone: 'terra' },
@@ -23,9 +29,12 @@ export const KIDS_TOPIC_LOOK: Record<CoreTopic, { name: string; emoji: string; t
   'food-sovereignty': { name: 'Grow Your Food', emoji: '🥕', tagline: 'Gardens, seeds and food for everyone', tone: 'terra' },
 }
 
-export function isCoreTopic(v: string): v is CoreTopic {
-  return TOPICS.some(t => t.id === v)
+/** Is this one of the kids' worlds? (The Life Skills book is main-site only.) */
+export function isCoreTopic(v: string): v is KidsWorld {
+  return v in KIDS_TOPIC_LOOK
 }
+
+const KIDS_TOPICS = TOPICS.filter(t => isCoreTopic(t.id))
 
 export interface KidsModuleCard {
   slug: string
@@ -45,9 +54,9 @@ function hasLevel(m: Module, level: KidLevel) {
 }
 
 export function kidsTopics() {
-  return TOPICS.map(t => ({
-    id: t.id,
-    ...KIDS_TOPIC_LOOK[t.id],
+  return KIDS_TOPICS.map(t => ({
+    id: t.id as KidsWorld,
+    ...KIDS_TOPIC_LOOK[t.id as KidsWorld],
     modules: t.modules.filter(m => hasLevel(m, 'ELEMENTARY') || hasLevel(m, 'MIDDLE_SCHOOL')).length,
   }))
 }
@@ -84,7 +93,7 @@ export function isPlannable(topic: string, slug: string): boolean {
 
 /** Every module's title, for the parents' planner (no lesson text), then the Story Library. */
 export function kidsCatalog() {
-  const worlds = TOPICS.map(t => ({
+  const worlds = KIDS_TOPICS.map(t => t as typeof t & { id: KidsWorld }).map(t => ({
     topic: t.id,
     name: KIDS_TOPIC_LOOK[t.id].name,
     emoji: KIDS_TOPIC_LOOK[t.id].emoji,

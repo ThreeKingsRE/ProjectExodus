@@ -41,6 +41,8 @@ export interface StoryEpisode {
   /** Questions about this episode (3 to 5), used in place of the module's older quiz */
   quiz: { question: string; options: string[]; correctIndex: number; explanation: string }[]
   /** A line that points back to an earlier story, for readers who grow up with the friends */
+  /** The thinking superpower this chapter weaves in (lib/kids/story/skills.ts) */
+  skill?: import('./skills').SkillId
   callback?: string
 }
 

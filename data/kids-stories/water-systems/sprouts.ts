@@ -150,13 +150,15 @@ export const episodes: WorldEpisodes = {
   },
   'water-conservation': {
     module: 'water-conservation',
+    skill: 'brain-traps',
     title: 'Rio the Water Detective',
     lead: 'rio',
     with: ['juni', 'sprout'],
     place: 'maple-street',
     pages: [
-      { text: 'Rio heard a tiny sound in the kitchen. A drop fell from the tap, then another, then another. Rio put a bowl under it.', picture: 'Rio placing a bowl under a dripping kitchen tap' },
-      { text: 'By dinner, the bowl had a lot of water in it. "All that water got away," said Rio. Rio told the family, and they fixed the tap together.', picture: 'A bowl with water in it beside the sink, and Rio\u2019s family with a small tool' },
+      { text: 'Rio heard a tiny sound in the kitchen. A drop fell from the tap, then another. "It is just a tiny drip," Rio thought. "It can\u2019t be much."', picture: 'Rio in the kitchen looking at a single drop falling from the tap' },
+      { text: 'Then Rio stopped. Brains like to make quick guesses. Sometimes the guess is right, and sometimes it is not. So Rio put a bowl under the tap to check.', picture: 'Rio placing a bowl under a dripping kitchen tap' },
+      { text: 'By dinner, the bowl had a lot of water in it. "My quick guess was not right. All that water got away," said Rio. Rio told the family, and they fixed the tap together.', picture: 'A bowl with water in it beside the sink, and Rio\u2019s family with a small tool' },
       { text: '"But there is so much water in the world," said Sprout. "Why save it?" Juni knew. "Most of Earth\u2019s water is salty ocean water," Juni said. "Only a small part is fresh water we can use."', picture: 'Juni holding a globe that is mostly blue ocean' },
       { text: 'Rio and Juni made a list of ways to save. Turn off the tap while you brush. Keep showers under five minutes. Keep a jug of water in the fridge, so nobody runs the tap to get it cold.', picture: 'A list on paper with small drawings: a toothbrush, a timer, a jug' },
       { text: 'With a parent, they tried a toilet test too. They put a few drops of food color in the tank. If color shows up in the bowl without a flush, there is a leak.', picture: 'A parent and Rio adding a few drops of color to a toilet tank' },
@@ -177,12 +179,14 @@ export const episodes: WorldEpisodes = {
       { claim: 'A toilet leak test: add food coloring to the tank; if color shows in the bowl without flushing, there is a leak.', source: 'https://www.epa.gov/watersense/watersense-kids' },
       { claim: 'Keeping a pitcher of water in the fridge saves running the tap until the water is cool.', source: 'https://www.epa.gov/watersense/start-saving' },
       { claim: 'Water workers use listening tools and sound sensors to find leaks in underground pipes.', source: 'https://www.energy.gov/cmei/femp/water-efficient-technology-opportunity-distribution-system-leak-detection' },
+      { claim: 'People\u2019s choices are shaped by mental biases and shortcuts, so it helps to check a quick guess.', source: 'https://ethicsunwrapped.utexas.edu/glossary/confirmation-bias' },
     ],
     quiz: [
       { question: 'What is an easy way to save water?', options: ['Turn off the tap while you brush', 'Leave the tap running', 'Take a very long shower'], correctIndex: 0, explanation: 'Turning off the tap while you brush saves water every day.' },
       { question: 'Why does saving fresh water matter?', options: ['Most of Earth\u2019s water is salty', 'Water is always hot', 'Fresh water is purple'], correctIndex: 0, explanation: 'Most of Earth\u2019s water is in the salty ocean. Only a small part is fresh.' },
       { question: 'What is a leak?', options: ['A kind of vegetable', 'A hole or crack where water gets out', 'A big lake'], correctIndex: 1, explanation: 'A leak lets water out when it should not.' },
       { question: 'How did the town worker find leaks?', options: ['By listening to the pipes', 'By asking the clouds', 'By digging up every street'], correctIndex: 0, explanation: 'Workers can listen for the sound of water getting out of a pipe.' },
+      { question: 'What did Rio do when the drip seemed too small to matter?', options: ['Put a bowl under it to check', 'Turned up the music', 'Forgot about it'], correctIndex: 0, explanation: 'Rio noticed the quick guess and checked it.' },
     ],
   },
   'groundwater-management': {
@@ -715,6 +719,7 @@ export const episodes: WorldEpisodes = {
   },
   'watershed-protection': {
     module: 'watershed-protection',
+    skill: 'map-thinking',
     title: 'The Giant Bowl',
     lead: 'rio',
     with: ['juni', 'sprout'],
@@ -722,6 +727,7 @@ export const episodes: WorldEpisodes = {
     pages: [
       { text: 'Rio and Juni sat at the top of Hilltop Park. They could see the whole town. Hills went around it on every side, like the edge of a giant bowl.', picture: 'Rio and Juni on top of a hill looking down at the town, hills all around' },
       { text: '"When rain falls anywhere in this bowl, it runs downhill," said Rio. "It all ends up in Willow Creek. The land that drains into one creek is called a watershed."', picture: 'A view of the town with arrows running downhill to the creek' },
+      { text: '"Why is our town so close to the creek?" Rio wondered. Juni looked down at the houses along the water. "People need water to drink and to grow food," she said. "So long ago, people built homes near creeks and rivers, and some of the first big cities grew up beside rivers too."', picture: 'The oldest houses of Willow Bend lined up along the creek, seen from the hill' },
       { text: '"Do I live in a watershed?" asked Sprout. "Everybody does," said Juni. "Your home, your school and your park are all in one."', picture: 'Sprout the seedling in a pot on the hill, looking pleased' },
       { text: 'Rain picks things up as it flows. It can carry dirt, leaves and litter from streets and yards. All of it can end up in the creek where the fish and frogs live.', picture: 'Rain running down a street, carrying a leaf and a wrapper toward a drain' },
       { text: 'Trees and grass are watershed helpers. Their roots hold the soil in place. Plants along the creek bank catch dirt before it reaches the water.', picture: 'Trees and tall grass growing along the creek bank' },
@@ -741,11 +747,13 @@ export const episodes: WorldEpisodes = {
       { claim: 'Everyone is standing in a watershed, and ridges and hills divide one watershed from the next.', source: 'https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins' },
       { claim: 'Trees and shrubs along streams help trap sediment carried by runoff.', source: 'https://www.nrcs.usda.gov/conservation-basics/land/forests/agroforestry-systems/riparian-forest-buffer' },
       { claim: 'Litter on streets can wash into lakes and streams.', source: 'https://dem.ri.gov/ri-stormwater-solutions/stormwater-basics/problem.php' },
+      { claim: 'Some of the earliest civilizations grew up in river valleys, such as the Tigris-Euphrates and the Yellow River valley in China.', source: 'https://whfua.history.ucla.edu/units/three/landscape/Era03_landscape3.php' },
     ],
     quiz: [
       { question: 'What is a watershed?', options: ['All the land that drains to the same creek', 'A shed for keeping water', 'A kind of cloud'], correctIndex: 0, explanation: 'Rain anywhere in a watershed runs downhill to the same creek or lake.' },
       { question: 'Who lives in a watershed?', options: ['Everybody', 'Only fish', 'Only farmers'], correctIndex: 0, explanation: 'Every home, school and park is in a watershed.' },
       { question: 'How do trees help a watershed?', options: ['Their roots hold soil in place', 'They make rain salty', 'They block the sun forever'], correctIndex: 0, explanation: 'Roots hold soil, and plants by the creek catch dirt.' },
+      { question: 'Why did people long ago build homes near creeks and rivers?', options: ['They needed water to drink and grow food', 'Rivers are quiet', 'Hills are too tall'], correctIndex: 0, explanation: 'Where a place is helps explain how people live there.' },
     ],
   },
   'traditional-water-harvesting': {
@@ -1024,18 +1032,20 @@ export const episodes: WorldEpisodes = {
   },
   'water-future-masterclass': {
     module: 'water-future-masterclass',
+    skill: 'look-back-plan',
     title: 'Willow Bend Tomorrow',
     lead: 'rio',
     with: ['juni', 'mo', 'tess', 'kai', 'ama', 'sprout'],
     place: 'hilltop',
     pages: [
       { text: 'All six friends sat on Hilltop Park with crayons and paper. Below them, Willow Creek shone in the sun. "Let\u2019s imagine our town when we are grown up," said Rio.', picture: 'Six friends sitting in a circle on the hill with paper and crayons, the town below' },
+      { text: '"First, let\u2019s look back," said Rio. "What helped the creek this year?" Ama said, "Rain barrels and kind neighbors." Tess said, "But trash still blows into the water on windy days." "That is what got in the way," said Rio.', picture: 'Rio holding up an old drawing of a rain barrel while the friends remember' },
       { text: '"Where will the water come from?" asked Sprout. "Nobody knows for sure," said Juni. "But the choices people make today help decide what tomorrow looks like."', picture: 'Sprout the seedling in the middle of the circle, looking curious' },
       { text: 'The world will keep changing. More people will need water to drink and grow food. Some places may get bigger storms, and some may get long dry times.', picture: 'A simple drawing of a growing town with a rain cloud on one side and sun on the other' },
       { text: 'Each friend drew a good idea for tomorrow. Ama drew rain barrels by every garden. Tess drew a plant that cleans used water so it can be used again.', picture: 'Ama\u2019s drawing of rain barrels and Tess\u2019s drawing of a water cleaning plant' },
       { text: 'Kai drew a sponge park with soil and plants that soak up rain. Mo drew tiny sensors in the creek that tell people when the water needs help. Juni drew it all on one big map.', picture: 'Kai\u2019s sponge park, Mo\u2019s creek sensors and Juni\u2019s big map' },
       { text: 'Rio drew two pictures. In one, the creek was full of trash. In the other, the creek sparkled, and people were planting trees along it. "Which future do we want?" Rio asked.', picture: 'Two drawings side by side: a messy creek and a sparkling creek with people planting trees' },
-      { text: 'Everyone pointed at the sparkling creek. "Then we start today," said Rio. The friends walked down the hill to show their map to the town.', picture: 'The six friends walking down the hill together, holding the big map' },
+      { text: 'Everyone pointed at the sparkling creek. "Then we pick one next step and start today," said Rio. "Let\u2019s ask for lids on the trash cans by the creek." The friends walked down the hill to show their map to the town.', picture: 'The six friends walking down the hill together, holding the big map' },
     ],
     bigIdea: 'The future of water is not written yet, and good ideas we share today help shape it.',
     words: [
@@ -1050,11 +1060,13 @@ export const episodes: WorldEpisodes = {
       { claim: 'Used water can be treated and reused, even for drinking water with enough treatment.', source: 'https://epa.gov/waterreuse/basic-information-about-water-reuse' },
       { claim: 'Green infrastructure such as rain gardens, green roofs and trees uses soil and plants to soak up rain.', source: 'https://epa.gov/soakuptherain/soak-rain-benefits-green-infrastructure' },
       { claim: 'As temperatures rise, some areas are likely to get more intense storms while others get less rain and more drought.', source: 'https://gpm.nasa.gov/resources/faq/how-does-climate-change-affect-precipitation' },
+      { claim: 'A goal-planning activity from the American Psychological Association has four steps, Wish, Outcome, Obstacle and Plan, and links the main obstacle to a plan in a When... then... sentence.', source: 'https://www.apa.org/ed/precollege/topss/lessons/activities/activity-wish-outcome-obstacle-plan.pdf' },
     ],
     quiz: [
       { question: 'What is the future?', options: ['The time that has not happened yet', 'Last week', 'A kind of river'], correctIndex: 0, explanation: 'The future is next year, and when you are grown up.' },
       { question: 'What does a sponge park do?', options: ['Soaks up rain', 'Sells sponges', 'Makes storms'], correctIndex: 0, explanation: 'Its soil and plants soak up rain like a sponge.' },
       { question: 'What did the friends do with their map?', options: ['Showed it to the town', 'Threw it away', 'Hid it'], correctIndex: 0, explanation: 'They shared their ideas, because the future starts today.' },
+      { question: 'What one next step did Rio pick?', options: ['Ask for lids on the trash cans by the creek', 'Stop caring for the creek', 'Move the creek'], correctIndex: 0, explanation: 'Rio looked at what got in the way, then picked one next step.' },
     ],
   },
 }

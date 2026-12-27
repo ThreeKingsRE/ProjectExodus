@@ -391,9 +391,11 @@ export const episodes: WorldEpisodes = {
     lead: "tess",
     with: ["mo", "rio", "sprout"],
     place: "fix-it-shed",
+    skill: "brain-traps",
     pages: [
       {"text": "Mo\u2019s bike had a flat tire. Rio had a jacket with a lost button. Tess had a jar and an old sock. \u201cNone of this is done yet,\u201d Tess said.", "picture": "Mo with a bike, Rio with a jacket, Tess with a jar and a sock"},
       {"text": "First they tried repairing. Repair means fixing something so it works again. Mo and a helper put a patch on the tire. Rio sewed the button back on.", "picture": "Mo patching a bike tire; Rio sewing on a button"},
+      {"text": "Tess held up the old sock with a hole in it. Her first idea was to throw it away. Then Tess stopped. \u201cThat was just the first idea my brain grabbed,\u201d she said. \u201cIs there another way?\u201d", "picture": "Tess holding up an old sock with a hole, looking at it with a thinking face"},
       {"text": "\u201cWhat about the jar?\u201d asked Sprout. \u201cThat is for upcycling,\u201d said Tess. \u201cUpcycling means turning something old into something new and useful.\u201d", "picture": "Sprout next to an empty glass jar"},
       {"text": "Tess filled the jar with crayons. Then Tess made the sock into a puppet with two button eyes. Rio folded a cereal box into a folder for drawings.", "picture": "A crayon jar, a sock puppet and a cereal box folder on the bench"},
       {"text": "Making new things uses trees, metal, water and energy. When we fix and reuse, we need less of them. And less goes in the trash.", "picture": "A simple drawing: trees and water on one side, a fixed bike on the other"},
@@ -410,11 +412,13 @@ export const episodes: WorldEpisodes = {
     facts: [
       {"claim": "Fixing clothing and tires so they last longer, and giving containers a second use, reduce waste.", "source": "https://www.epa.gov/recycle/reducing-and-reusing-basics"},
       {"claim": "Reducing and reusing save energy and cut the pollution that comes from getting new raw materials.", "source": "https://www.epa.gov/recycle/reducing-and-reusing-basics"},
+      {"claim": "Mental shortcuts make thinking easier, but they can also lead to thinking mistakes called biases.", "source": "https://emilms.fema.gov/is_0242c/groups/18.html"},
     ],
     quiz: [
       {"question": "What does upcycle mean?", "options": ["Throw something away", "Turn something old into something new and useful", "Buy something new"], "correctIndex": 1, "explanation": "Tess upcycled a jar into a crayon holder."},
       {"question": "How did the friends fix the flat tire?", "options": ["With glue on the seat", "They threw it away", "With a patch"], "correctIndex": 2, "explanation": "A patch covers the hole in the tire."},
       {"question": "Why does fixing things help the Earth?", "options": ["New things need trees, metal, water and energy", "Fixing makes more trash", "It does not help"], "correctIndex": 0, "explanation": "When we fix things, we need fewer new materials."},
+      {"question": "What did Tess do after her first idea to throw the sock away?", "options": ["Threw it away fast", "Stopped and asked if there was another way", "Gave it to Sprout"], "correctIndex": 1, "explanation": "Tess noticed she grabbed the first idea, thought again, and made a puppet."},
     ],
   },
   "industrial-ecology": {
@@ -655,13 +659,15 @@ export const episodes: WorldEpisodes = {
     lead: "tess",
     with: ["kai", "nana-esi", "sprout"],
     place: "fix-it-shed",
+    skill: "choosing-well",
     pages: [
       {"text": "Nana Esi brought an old basket to the Fix-It Shed. \u201cBefore plastic, we carried things in baskets and kept food in jars,\u201d she said.", "picture": "Nana Esi holding a woven basket at the shed door"},
       {"text": "Tess and Kai made two piles on the bench. One pile came from plants. It had a bamboo spoon, a cotton bag, a wooden brush and some paper.", "picture": "A pile of a bamboo spoon, a cotton bag, a wooden brush and paper"},
       {"text": "\u201cBamboo is a tall grass that grows fast,\u201d said Kai. The other pile was strong things that last. It had a glass jar, made mostly from sand, and a steel water bottle.", "picture": "A second pile: a glass jar and a steel bottle"},
       {"text": "\u201cWhich one is best?\u201d asked Sprout. Glass keeps food fresh but can break. Steel does not break but is heavy. A cloth bag is soft and light.", "picture": "Sprout between the two piles"},
       {"text": "\u201cThe best one is the one you use again and again,\u201d said Nana Esi. A steel bottle you keep for years is better than any bottle you use once.", "picture": "Nana Esi holding up a dented but shiny steel bottle"},
-      {"text": "Kai already had a plastic lunch box. \u201cShould I get a new one?\u201d he asked. \u201cKeep using it until it wears out,\u201d said Tess. \u201cThat is the greenest choice of all.\u201d", "picture": "Kai holding a well-used lunch box and smiling"},
+      {"text": "Kai already had a plastic lunch box. \u201cShould I get a new steel one?\u201d he asked. Tess said, \u201cLet\u2019s think of more than one choice, and where each one leads.\u201d", "picture": "Kai and Tess at the bench with two drawings: a new steel box and Kai\u2019s old box"},
+      {"text": "A new box means one more thing gets made. Keeping the old box means nothing new gets made. \u201cKeep using it until it wears out,\u201d said Tess. \u201cThat is the greenest choice of all.\u201d", "picture": "Kai holding a well-used lunch box and smiling"},
     ],
     bigIdea: "Many materials can replace plastic, but the best choice is the one we use again and again.",
     words: [
@@ -675,11 +681,13 @@ export const episodes: WorldEpisodes = {
       {"claim": "Bamboo is a tree-like, fast-growing grass.", "source": "https://animals.sandiegozoo.org/plants/bamboo"},
       {"claim": "Glass is mainly made from silicon dioxide, often called sand.", "source": "https://libanswers.cmog.org/faq/143719"},
       {"claim": "Reusing things and keeping them in use reduces waste more than recycling.", "source": "https://www.epa.gov/recycle/reducing-and-reusing-basics"},
+      {"claim": "A good way to decide is to list the choices you have, think about what each one would lead to, and then choose.", "source": "https://umassd.edu/fycm/decision-making/process"},
     ],
     quiz: [
       {"question": "What is bamboo?", "options": ["A kind of rock", "A plastic", "A tall grass"], "correctIndex": 2, "explanation": "Bamboo is a fast-growing grass."},
       {"question": "What is glass made mostly from?", "options": ["Sand", "Wood", "Paper"], "correctIndex": 0, "explanation": "Glass is made mostly from sand."},
       {"question": "What is the best choice of bottle?", "options": ["A new one each day", "One you use again and again", "Any bottle used once"], "correctIndex": 1, "explanation": "Using one thing for years makes the least trash."},
+      {"question": "How did Kai and Tess choose about the lunch box?", "options": ["They picked the first idea", "They thought of more than one choice and where each one leads", "They let Sprout pick"], "correctIndex": 1, "explanation": "Thinking about each choice showed that keeping the old box makes nothing new."},
     ],
   },
   "sharing-economy": {
@@ -688,12 +696,14 @@ export const episodes: WorldEpisodes = {
     lead: "tess",
     with: ["juni", "mo", "sprout"],
     place: "depot",
+    skill: "money-smarts",
     pages: [
       {"text": "Juni had a puzzle she did only once. Mo had a big toy truck that sat in the closet. Tess had a whole shelf of games.", "picture": "Juni with a puzzle box, Mo with a toy truck, Tess with a stack of games"},
       {"text": "\u201cThe library shares books with the whole town,\u201d said Tess. \u201cWhat if we shared toys the same way?\u201d They went to the old train depot to ask the librarian.", "picture": "The friends at the library desk in the old train depot"},
       {"text": "The librarian loved the idea, and so did the families they asked. They set up a shelf called the toy library. Kids could borrow a toy and bring it back when they were done.", "picture": "A shelf of toys with a sign that says Toy Library"},
       {"text": "\u201cWhy is sharing good for the Earth?\u201d asked Sprout. \u201cEvery new toy is made from wood, metal or plastic from nature,\u201d said Mo. \u201cIf one toy makes many kids happy, fewer need to be made.\u201d", "picture": "Sprout sitting on the toy shelf beside a wooden truck"},
       {"text": "Soon the puzzle had been done by six families. Mo\u2019s truck went home with a new friend each week. Parks and swings are shared too, Juni noticed.", "picture": "A child carrying the toy truck out of the depot"},
+      {"text": "Juni had been saving coins in a jar for a new puzzle. \u201cNow I can borrow puzzles,\u201d she said. \u201cMy coins can wait for a kite I will fly all the time.\u201d Saving up and planning before you spend is called being money smart.", "picture": "Juni dropping a coin into a jar, a borrowed puzzle box beside her"},
       {"text": "\u201cSharing is kind to friends and kind to the planet,\u201d said Tess. \u201cThat is a double win.\u201d", "picture": "The friends waving goodbye at the depot door"},
     ],
     bigIdea: "When we share and borrow, one thing can make many people happy, and fewer new things need to be made.",
@@ -708,11 +718,13 @@ export const episodes: WorldEpisodes = {
       {"claim": "Lending, renting or sharing items you rarely need reduces waste.", "source": "https://www.epa.gov/recycle/reducing-and-reusing-basics"},
       {"claim": "Reducing and reusing save energy and cut the pollution from getting new raw materials.", "source": "https://www.epa.gov/recycle/reducing-and-reusing-basics"},
       {"claim": "Making products starts with getting raw materials from nature.", "source": "https://www.epa.gov/smm/sustainable-materials-management-basics"},
+      {"claim": "Learning to wait is an important part of saving, and kids can learn how people save up for things they want.", "source": "https://www.consumerfinance.gov/about-us/blog/toddlers-to-teens-how-to-kick-start-your-childs-saving-habits"},
     ],
     quiz: [
       {"question": "What is a toy library?", "options": ["A toy store", "A place to borrow toys and bring them back", "A trash can for toys"], "correctIndex": 1, "explanation": "Kids borrow toys and return them when they are done."},
       {"question": "Why does sharing help the Earth?", "options": ["It makes more trash", "It uses more plastic", "Fewer new things need to be made"], "correctIndex": 2, "explanation": "One shared toy can make many kids happy."},
       {"question": "Who did the friends ask before starting?", "options": ["The librarian and families", "No one", "Only Sprout"], "correctIndex": 0, "explanation": "They asked the people it would affect."},
+      {"question": "Why did Juni keep her coins in the jar?", "options": ["To save for a kite she will use a lot", "To buy more puzzles", "To give to the librarian"], "correctIndex": 0, "explanation": "Borrowing the puzzle let Juni save her coins for something she will use all the time."},
     ],
   },
   "waste-to-energy": {

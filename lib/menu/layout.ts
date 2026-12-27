@@ -42,6 +42,7 @@ export const MENU_ITEMS: MenuItemDef[] = [
   { id: 'discussions', label: 'Discussions', href: '/community/discussions', icon: 'MessagesSquare', prefixes: ['/community/discussions'], access: 'open', home: 'community' },
   { id: 'fish-tank', label: 'Fish Tank', href: '/fishbowl', icon: 'Fish', prefixes: ['/fishbowl'], access: 'open', home: 'community' },
   { id: 'my-learning', label: 'My Learning', href: '/my/learning', icon: 'LayoutDashboard', prefixes: ['/my/learning'], access: 'members', home: 'learn' },
+  { id: 'journal', label: 'My Journal', href: '/my/journal', icon: 'NotebookPen', prefixes: ['/my/journal'], access: 'members', home: 'learn' },
   { id: 'sustainability', label: 'Sustainability', href: '/learn', icon: 'Sprout', prefixes: ['/learn'], access: 'open', home: 'learn' },
   { id: 'exodology', label: 'Exodology', href: '/exodology', icon: 'GraduationCap', prefixes: ['/exodology'], access: 'locked', home: 'learn' },
   { id: 'architecture', label: 'Architecture', href: '/architecture', icon: 'Landmark', prefixes: ['/architecture'], notPrefixes: ['/architecture/structural'], access: 'locked', home: 'learn' },

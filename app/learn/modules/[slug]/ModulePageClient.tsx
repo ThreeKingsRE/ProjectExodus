@@ -8,6 +8,8 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { ArrowLeft, LayoutGrid, BookOpen } from 'lucide-react'
 import type { Module } from '@/types/modules'
+import { ReflectPanel } from '@/components/journal/ReflectPanel'
+import { lifeSkillFor } from '@/lib/journal/skill-link'
 
 interface ModulePageClientProps {
   module: Module
@@ -71,6 +73,7 @@ export default function ModulePageClient({ module, initialLevel, initialView, to
           onLevelChange={setSelectedLevel}
           topicSlug={topicSlug || module.topic}
         />
+        <ReflectPanel refKey={`${module.topic}/${module.slug}`} skill={lifeSkillFor(module.topic, module.category)} />
       </div>
     )
   }
@@ -94,6 +97,7 @@ export default function ModulePageClient({ module, initialLevel, initialView, to
         onLevelChange={setSelectedLevel}
         topicSlug={topicSlug || module.topic}
       />
+      <ReflectPanel refKey={`${module.topic}/${module.slug}`} skill={lifeSkillFor(module.topic, module.category)} />
     </div>
   )
 }

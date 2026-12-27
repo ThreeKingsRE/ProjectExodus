@@ -18,6 +18,7 @@ export function MyStars() {
         <h1 className="mt-2 text-3xl font-black text-[var(--foreground)]">Your star jar</h1>
         <p className="mt-2 font-semibold text-theme-muted">Sign in to collect stars and see the plan your parent made for you.</p>
         <Link href="/kids/signin" className="kids-big-btn mt-6">🔑 Sign in</Link>
+        <p className="mt-6"><Link href="/kids/grow-book" className="kids-inline-link font-black text-theme-primary underline">📓 Open my Grow Book</Link></p>
       </div>
     )
   }
@@ -39,6 +40,7 @@ export function MyStars() {
           <div className="rounded-3xl bg-[var(--muted)] p-4"><p className="text-5xl font-black text-[var(--foreground)]">⭐ {lessons}</p><p className="font-bold text-theme-muted">pages finished</p></div>
           <div className="rounded-3xl bg-[var(--muted)] p-4"><p className="text-5xl font-black text-[var(--foreground)]">🏆 {trophies}</p><p className="font-bold text-theme-muted">quiz trophies</p></div>
         </div>
+        <Link href="/kids/grow-book" className="kids-big-btn kids-quiet mt-6">📓 My Grow Book</Link>
       </section>
       <KidPlan />
       <div className="text-center">

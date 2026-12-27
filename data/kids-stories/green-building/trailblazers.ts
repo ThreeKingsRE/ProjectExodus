@@ -49,6 +49,7 @@ export const episodes: WorldEpisodes = {
     lead: 'kai',
     with: ['tess', 'mo', 'nana-esi'],
     place: 'fix-it-shed',
+    skill: 'choosing-well',
     callback: 'Tess still kept a jar of saved screws from the summer she was eight, when she fixed every toy on the block.',
     pages: [
       { text: 'Miss Lark had one more wish. Her back porch faced south, and she wanted it closed in as a small sunny room. Kai carried the idea to the Fix-It Shed, where Tess ran the Saturday repair table. "First question," Tess said. "What do we build the new wall out of?" Kai realized every material has its own story.', picture: 'Kai and Tess at a workbench in the Fix-It Shed with a sketch of a porch room' },
@@ -59,6 +60,7 @@ export const episodes: WorldEpisodes = {
       { text: 'Kai read about hempcrete next. It is made from the woody core of the hemp plant mixed with lime and water. Hempcrete is not strong enough to hold up a house by itself. Instead it fills the spaces in a wooden frame, where it insulates well and lets moisture pass through slowly.', picture: 'A cutaway wall with wooden studs and a grainy fill between them' },
       { text: 'Nana Esi remembered a barn near her old home that people took apart board by board. "We used every board again," she said. This careful work is called deconstruction. Across the United States, 600 million tons of construction and demolition debris were made in a single year, 2018, so saving parts matters.', picture: 'Nana Esi telling a story with her hands, an old barn sketched in the air behind her' },
       { text: 'Back on Maple Street, Miss Lark opened her garage. Inside were neat stacks of old bricks from a garden wall. "Could we use these?" she asked. Kai smiled and moved the bricks into the saved column. Every choice has trade-offs, and the person who lives there gets a say.', picture: 'Miss Lark and Kai looking at stacks of old bricks in a garage' },
+      { text: 'That night Kai noticed something about his own thinking. At the start, he had almost picked new boards just because they came to mind first. Choosing well means thinking of more than one choice and asking what each one would lead to. So Kai wrote three choices for the wall: new boards, straw bales, or Miss Lark\u2019s old bricks with a frame of saved wood. Next to each, he wrote what would happen: more trees cut, a wall that must always stay dry, or bricks kept out of the trash. Then he took the list back to Miss Lark, because she would be the one living with the choice.', picture: 'Kai at his desk at night with a list of three wall choices and arrows to what each one leads to' },
     ],
     bigIdea: 'Every building material has a story, and choosing grown, saved or low-energy materials can make a home kinder to the planet.',
     words: [
@@ -75,6 +77,7 @@ export const episodes: WorldEpisodes = {
       { claim: 'Straw is a by-product of grain growing; bales insulate very well, must be kept dry, and need render (plaster) to protect from rain, fire and pests.', source: 'https://www.yourhome.gov.au/materials/straw-bale' },
       { claim: 'Hempcrete is the woody core of hemp mixed with a lime binder and water; it is not structural and fills between frame members, and it is vapor permeable.', source: 'https://lacrosse.extension.wisc.edu/2022/07/08/hempcrete' },
       { claim: 'Deconstruction is carefully dismantling buildings to salvage parts; 600 million tons of construction and demolition debris were generated in the U.S. in 2018.', source: 'https://www.epa.gov/smm/sustainable-management-construction-and-demolition-materials' },
+      { claim: 'Good decision-making includes listing the possible choices and imagining carrying out each one to the end to see whether it meets the goal.', source: 'https://umassd.edu/fycm/decision-making/process' },
     ],
     quiz: [
       { question: 'About how much of a tree\u2019s dry wood is carbon?', options: ['Almost none', 'About half', 'All of it', 'About one tenth'], correctIndex: 1, explanation: 'Roughly half of dry wood is carbon that the tree took from the air.' },
@@ -679,12 +682,14 @@ export const episodes: WorldEpisodes = {
     lead: 'kai',
     with: ['juni', 'mo'],
     place: 'maple-street',
+    skill: 'idea-making',
     pages: [
       { text: 'Miss Lark\u2019s hallway was so dim that she kept a lamp on all day. "I just want to see my photos on the wall," she said. Kai borrowed a light meter from school, a tool that measures how bright a spot is. Juni and Mo came to help take readings.', picture: 'Kai holding a small light meter in a dim hallway lined with framed photos' },
       { text: 'Designing a building so daylight does much of the work of electric lights is called daylighting. It sounds easy: just add windows. But light from a regular window fades fast as you walk away from it. Near the window a room can be bright, while a few steps back it feels dim.', picture: 'A room drawn from above with bright yellow near the window fading to gray at the back' },
       { text: 'Kai found a rule of thumb. Useful daylight from a side window reaches about one and a half to two times the height of the top of the window. Miss Lark\u2019s living room window top was about 7 feet high. That meant good daylight reached only about 10 to 14 feet in, and the hallway was farther than that.', picture: 'A side view of a window with a dotted line showing how far the light reaches into the room' },
       { text: 'Architects have tricks for getting light deeper. A light shelf is a flat ledge near the top of a window that bounces light onto the ceiling and farther into the room. With a light shelf, daylight can reach about two and a half times the window height, with less glare. Glare is brightness so strong it is uncomfortable.', picture: 'A window with a white shelf near the top bouncing sunbeams onto the ceiling' },
-      { text: 'Another trick is to bring light in from up high. A clerestory is a window placed high on a wall, above eye level. Skylights let light in through the roof. Juni pointed out that the old door from the kitchen to the hall had a glass panel above it, painted over years ago.', picture: 'Juni pointing at a painted-over glass panel above an old wooden door' },
+      { text: 'Another trick is to bring light in from up high. A clerestory is a window placed high on a wall, above eye level. Skylights let light in through the roof. But Miss Lark\u2019s hallway sat in the middle of the house, with no outside wall. Kai had learned every trick he could find and still felt stuck.', picture: 'Kai sitting on the hallway floor surrounded by open books and sketches, frowning' },
+      { text: 'So Kai took a break. He helped Miss Lark make tea in the kitchen and stopped thinking about light. Standing at the kitchen door with the kettle, he looked up. Above the door to the hall was an old glass panel, painted over years ago. "That\u2019s it," Kai said. Juni grinned and said his brain had kept working while he made tea. Ideas often show up like this, after you fill your head with facts and then let it rest.', picture: 'Kai holding a kettle and looking up at a painted-over glass panel above an old wooden door' },
       { text: 'Mo scraped a test corner of the paint, carefully, with Miss Lark\u2019s okay. Then Kai remembered the lead paint note. The friends stopped and added the glass panel to the list for the lead-safe crew. Meanwhile, they hung a light-colored curtain and painted the hall a pale color to bounce more light around.', picture: 'Mo putting down a scraper while Kai points to the lead-safe note in the notebook' },
       { text: 'A few weeks later, the crew had cleaned the glass panel above the door. Afternoon light now spilled from the sunny kitchen into the hall. Kai took a new reading, and the light meter showed it was much brighter. Miss Lark switched off the hallway lamp. "There you are," she said to her photos.', picture: 'Warm daylight streaming through a high glass panel onto framed photos in the hallway' },
     ],
@@ -701,12 +706,14 @@ export const episodes: WorldEpisodes = {
       { claim: 'Daylight from side windows reaches about 1.5 to 2 times the height from the floor to the top of the window; a light shelf can extend this to about 2.5 times and reduces glare.', source: 'https://docs.nrel.gov/docs/fy04osti/33938.pdf' },
       { claim: 'Clerestory windows bring daylight in through vertical windows high on the wall; glare is extreme brightness in the field of view.', source: 'https://docs.nrel.gov/docs/fy04osti/33938.pdf' },
       { claim: 'Homes built before 1978 may have lead-based paint, so renovation should use lead-safe practices or certified contractors.', source: 'https://epa.gov/lead/renovation-repair-and-painting-program-do-it-yourselfers' },
+      { claim: 'A review of many studies found that an incubation period, setting a problem aside for a while, helps problem solving, and longer work on the problem before the break gave a bigger effect.', source: 'https://pubmed.ncbi.nlm.nih.gov/19210055/' },
     ],
     quiz: [
       { question: 'About how far does useful daylight reach from a side window?', options: ['About 1.5 to 2 times the height of the window top', 'All the way through any house', 'Only one inch', 'Ten times the window width'], correctIndex: 0, explanation: 'Daylight fades with distance, so window height matters.' },
       { question: 'What does a light shelf do?', options: ['Holds books', 'Bounces light onto the ceiling and deeper into the room', 'Blocks all sunlight', 'Heats the window'], correctIndex: 1, explanation: 'It spreads light farther and cuts glare.' },
       { question: 'What is a clerestory?', options: ['A window high on a wall, above eye level', 'A basement door', 'A light bulb', 'A kind of curtain'], correctIndex: 0, explanation: 'High windows bring light in without glare at eye level.' },
       { question: 'Why did the friends stop scraping the paint?', options: ['The house was old, so the paint might have lead and needed a trained crew', 'They ran out of time', 'The glass was broken', 'Miss Lark said no'], correctIndex: 0, explanation: 'Old paint work should be done lead-safe by trained people.' },
+      { question: 'Where was Kai when the idea about the glass panel came?', options: ['Reading his tenth book about windows', 'Making tea in the kitchen during a break', 'Asleep at school', 'At the hardware store'], correctIndex: 1, explanation: 'After learning a lot, Kai rested, and the idea came while he was not trying.' },
     ],
   },
   'building-commissioning': {
@@ -1072,6 +1079,7 @@ export const episodes: WorldEpisodes = {
     lead: 'kai',
     with: ['juni', 'rio', 'mo', 'tess', 'ama', 'nana-esi', 'sprout'],
     place: 'maple-street',
+    skill: 'look-back-plan',
     callback: 'When Kai was eight, every drawing ended with a house full of friends. This one did too.',
     pages: [
       { text: 'The first snow of winter fell on Maple Street. Miss Lark invited everyone who had helped her house for soup. Kai arrived early and noticed something right away. There was no cold draft at the door, and Miss Lark was not wearing her coat inside.', picture: 'Snow falling on a blue house with warm yellow windows, Kai at the door stamping snow off boots' },
@@ -1080,6 +1088,7 @@ export const episodes: WorldEpisodes = {
       { text: 'Miss Lark pointed at her old gas stove. "What does the future way say about that?" Juni had looked it up. An induction cooktop uses a magnetic field to make the pot itself heat up. It can be up to three times more efficient than a gas stove, and it does not give off the indoor air pollution that gas stoves do. Miss Lark wrote "induction, someday" on the poster.', picture: 'Juni showing a picture of a smooth flat cooktop with a pot on it, Miss Lark writing on the poster' },
       { text: 'Nana Esi said that green buildings used to aim at being less bad, using a bit less energy and water. Now designers aim higher. A net zero building makes as much clean energy as it uses in a year. A net positive building gives back even more, like extra power, cleaner rainwater and homes for birds and bees. "That sounds like a good garden," Nana Esi said.', picture: 'Nana Esi gesturing toward a window where birds sit on the bare vines outside' },
       { text: 'Sprout sat on the warm windowsill, a small sapling with snow outside. "Is the blue house finished?" Sprout asked. Kai thought about it. "A house is never really finished," Kai said. "But it is warmer, brighter and kinder to the planet, and it fits what Miss Lark needs."', picture: 'A potted sapling on a sunny windowsill with snow falling beyond the glass' },
+      { text: 'After the soup, Kai opened his notebook to its very first page. It said, "Miss Lark wears her coat inside. The hall is too dim." Kai thought of it as look back, plan ahead: where we started, where we are now and where we want to be. Measuring before guessing had helped, and so had asking Miss Lark first. Old paint that needed a trained crew had slowed some jobs down. Kai wrote one next step at the bottom: save up with Miss Lark for the induction stove.', picture: 'Kai\u2019s notebook open to two pages, an old first page and a new one with a short list and one next step circled' },
       { text: 'Before the soup was gone, there was a knock at the door. It was the neighbor from two houses down. "I heard you made this house warm," he said. "Could you look at mine?" Kai opened a fresh page in the notebook and wrote a new address at the top. The friends grinned, and Miss Lark poured him a bowl of soup.', picture: 'A neighbor at the snowy front door, Kai opening a new notebook page, friends smiling behind' },
     ],
     bigIdea: 'The future of green building is homes that use little energy, run on clean power, give back to nature and fit the people inside them.',
@@ -1095,12 +1104,14 @@ export const episodes: WorldEpisodes = {
       { claim: 'A zero energy building produces enough renewable energy to meet its own annual energy consumption.', source: 'https://www.energy.gov/node/1246286' },
       { claim: 'Heat pumps transfer heat rather than generate it, moving heat into the house in winter and out in summer.', source: 'https://www.energy.gov/energysaver/heat-pump-systems' },
       { claim: 'Occupancy sensors turn lights off or dim them when a space is empty.', source: 'https://www.energy.gov/energysaver/lighting-controls' },
+      { claim: 'The WOOP planning activity asks for a wish, the best outcome, the main obstacle that could get in the way, and an if-then plan for that obstacle.', source: 'https://www.apa.org/ed/precollege/topss/lessons/activities/activity-wish-outcome-obstacle-plan.pdf' },
     ],
     quiz: [
       { question: 'How does an induction cooktop heat food?', options: ['A magnetic field makes the pot itself heat up', 'It burns gas under the pot', 'It uses sunlight', 'It blows hot air'], correctIndex: 0, explanation: 'The heat is made inside the cookware.' },
       { question: 'What does net positive mean?', options: ['Giving back more than the building takes', 'Using twice as much energy', 'Having no windows', 'Only using gas'], correctIndex: 0, explanation: 'It goes beyond net zero.' },
       { question: 'In the future way, what heats a home?', options: ['A heat pump', 'An open fire', 'A gas furnace', 'Nothing at all'], correctIndex: 0, explanation: 'Heat pumps run on electricity and move heat.' },
       { question: 'Why did Kai say a house is never really finished?', options: ['There is always something to keep caring for and improving', 'The roof was missing', 'Miss Lark wanted to move', 'It was snowing'], correctIndex: 0, explanation: 'Homes keep getting better with care.' },
+      { question: 'What next step did Kai write after looking back?', options: ['Paint the house blue again', 'Save up with Miss Lark for the induction stove', 'Move to a new house', 'Stop helping neighbors'], correctIndex: 1, explanation: 'Looking back at what helped and what got in the way led Kai to one clear next step.' },
     ],
   },
 }

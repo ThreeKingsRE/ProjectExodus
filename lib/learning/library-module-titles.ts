@@ -237,4 +237,20 @@ export const LIBRARY_MODULE_TITLES: { id: CoreTopic; title: string; modules: [ke
       ["future-of-food", "Future of Food: Masterclass"],
     ],
   },
+  {
+    id: 'life-skills',
+    title: "Life Skills",
+    modules: [
+      ["where-am-i", "Where Am I? Honest Reflection and a Three-Month Plan"],
+      ["metacognition", "Metacognition: Watching Your Own Thinking"],
+      ["cognitive-bias", "Cognitive Bias: The Shortcuts Your Mind Takes"],
+      ["decision-making", "Decision-Making: Choosing Well on Purpose"],
+      ["procrastination", "Procrastination: Why We Put Things Off"],
+      ["neuroplasticity-habits", "Neuroplasticity and Habits: Your Brain Changes With Practice"],
+      ["epigenetics", "Epigenetics: Genes, Habits and Environment"],
+      ["financial-literacy", "Financial Literacy: How Money Works"],
+      ["geography-and-power", "Geography and Power: Why the World Works the Way It Does"],
+      ["where-ideas-come-from", "Where Ideas Come From: Intuition, Insight and Creativity"],
+    ],
+  },
 ]
