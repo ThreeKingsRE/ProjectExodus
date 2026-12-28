@@ -151,10 +151,8 @@ test('every picture in the Riverknoll tour is on the site, with the small backdr
 test('the new Riverknoll page never shows for another initiative', async () => {
   const release = await import('../lib/projects/riverknoll-release.ts')
   const { showNewRiverknoll } = release.default || release
-  const before = process.env.VERCEL_ENV
   for (const place of ['production', 'preview']) { process.env.VERCEL_ENV = place; assert.equal(showNewRiverknoll('riverknoll-renewal'), true, place) }
   assert.equal(showNewRiverknoll('a-user-initiative'), false)
-  if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
 })
 
 test('the Riverknoll slideshow is the campus tour, in the same order', async () => {
@@ -187,10 +185,7 @@ test('the axons sit under "Latest version of the plan", outside the tour and sli
   const { placeRiverknollRenders, riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
   const release = await import('../lib/projects/riverknoll-release.ts')
   const { showRiverknollAxons } = release.default || release
-  const before = process.env.VERCEL_ENV
-  process.env.VERCEL_ENV = 'production'; assert.equal(showRiverknollAxons(), false)
-  process.env.VERCEL_ENV = 'preview'; assert.equal(showRiverknollAxons(), true)
-  if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
+  assert.equal(showRiverknollAxons(), true) // live since December 28
   const story = ['## Latest version of the plan', 'A few homes at a time.', '## What I hope it feels like to live here', 'A kitchen.']
   assert.equal(placeRiverknollRenders(story).some(stop => stop.id === 'axons'), false)
   assert.equal(placeRiverknollRenders(story, { axons: true }).find(stop => stop.id === 'axons').index, 2)
