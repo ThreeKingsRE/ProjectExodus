@@ -21,6 +21,10 @@ export default function PrivacyPage() {
             : 'When you create an account or interact with our platform, you may provide us with information such as your name, email address, and (if you choose) a phone number or location on your profile. You may also provide profile information, preferences, learning progress, and content you post in our community forums.'
         },
         {
+          subtitle: 'The Home Page Question',
+          text: 'If you answer the question on the home page, we save what you wrote, the town if you give one, and the time. We do not ask for your name or email, and the answer is not linked to an account. The student team that runs the project reads the answers to decide which problems to work on. Please leave out names and private details.'
+        },
+        {
           subtitle: 'Automatically Collected Information',
           text: 'We automatically collect certain information when you use our services, including your IP address, browser type, device information, pages visited, time spent on pages, referring URLs, and interaction with features. We use cookies and similar technologies to collect this information.'
         },
