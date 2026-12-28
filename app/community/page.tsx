@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/db'
 import { CommunityHome } from '@/components/community/CommunityHome'
+import { Chronicle } from '@/components/community/Chronicle'
 import { loadPublicRecentWide } from '@/lib/career/server'
 import { getLatestNews } from '@/lib/news/feeds'
 import { keepLastGoodPage } from '@/lib/http/cache'
@@ -27,5 +28,7 @@ async function getGuestData() {
 
 export default async function CommunityPage() {
   const [guest, careerPosts, news] = await Promise.all([getGuestData(), loadPublicRecentWide().catch(() => []), getLatestNews().catch(() => [])])
+  // The newspaper redesign: preview builds and local development only, until Stef says yes.
+  if (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development') return <Chronicle news={news} careerPosts={careerPosts} />
   return <CommunityHome news={news} careerPosts={careerPosts} communityStats={guest.communityStats} />
 }
