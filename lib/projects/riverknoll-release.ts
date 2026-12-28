@@ -12,12 +12,9 @@ export function showNewRiverknoll(slug: string | undefined = 'riverknoll-renewal
   return LIVE || process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
 }
 
-/**
- * The two axons under "Latest version of the plan" (Stef, December 22): preview only until Stef says yes.
- * Two more are coming after December 26.
- */
+/** The three axons under "Latest version of the plan". Live since December 28, 2026, on Stef's yes. */
 export function showRiverknollAxons() {
-  return process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+  return true
 }
 
 /**
