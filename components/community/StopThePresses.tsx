@@ -1,7 +1,7 @@
 'use client'
 
 // "Stop the Presses": the newspaper rhythm game on Current Events. Headlines fall down four
-// columns; catch one as it crosses the press line (tap the column, or D F J K) and it goes
+// columns; catch one as it crosses the press line (click the column, or D F J K; computers only) and it goes
 // into your own edition, to read after the round.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -133,7 +133,7 @@ export function StopThePresses({ stories, guest }: { stories: Story[]; guest: bo
               {flash?.column === i && <span key={flash.n} aria-hidden className="pointer-events-none absolute inset-x-0 animate-pulse text-center font-serif text-sm font-black uppercase text-[#b3261e]" style={{ top: `${(LINE - 0.14) * 100}%` }}>{flash.word}</span>}
             </div>
             <button type="button" onClick={() => playing && hit(i)} aria-label={`Catch in ${column.name}`} title={`Catch in ${column.name} (${column.key.toUpperCase()} key)`} className="w-full border-t border-[#2b2118]/60 py-3 font-serif text-base font-black uppercase active:bg-[#2b2118] active:text-[#f6efe0]" style={{ color: column.ink }}>
-              <span className="hidden sm:inline">{column.key}</span><span className="sm:hidden">●</span>
+              {column.key}
             </button>
           </div>
         ))}

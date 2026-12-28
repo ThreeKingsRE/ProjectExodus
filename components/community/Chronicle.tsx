@@ -19,6 +19,15 @@ export function Chronicle({ news, careerPosts }: { news: NewsItem[]; careerPosts
   const guest = status !== 'authenticated'
   const [items, setItems] = useState<HubItem[]>([])
   const [today, setToday] = useState('')
+  // The game is for computers only: a wide screen with a mouse. It is never mounted on phones or tablets.
+  const [desktop, setDesktop] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
+    const update = () => setDesktop(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
 
   // One read when the page opens: nothing polls.
   useEffect(() => {
@@ -28,9 +37,11 @@ export function Chronicle({ news, careerPosts }: { news: NewsItem[]; careerPosts
 
   const stories = useMemo<Story[]>(() => {
     const columns: Story[][] = COLUMNS.map(() => [])
+    const titles = new Set<string>()
     for (const it of items) {
+      if (!/ shared a post$/.test(it.title)) { if (titles.has(it.title)) continue; titles.add(it.title) }
       const column = COLUMN_OF[it.category] ?? 1
-      columns[column].push({ id: it.id, column, title: / shared a post$/.test(it.title) && it.preview ? it.preview : it.title, byline: it.userName, href: it.targetUrl === '/social' ? '/community/discussions' : it.targetUrl, external: false })
+      columns[column].push({ id: it.id, column, title: / shared a post$/.test(it.title) && it.preview ? it.preview : it.title, byline: it.userName, href: it.targetUrl === '/social' ? '/community/discussions' : it.targetUrl.replace(/^\/community\/projects\//, '/initiatives/'), external: false })
     }
     news.forEach(n => columns[2].push({ id: n.url, column: 2, title: n.title, byline: n.source, href: n.url, external: true }))
     careerPosts.forEach(p => columns[3].push({ id: p.id, column: 3, title: p.title ?? 'New work', byline: p.author?.name ?? 'A member', href: p.author?.handle ? `/career/${p.author.handle}` : '/my/career', external: false }))
@@ -61,7 +72,25 @@ export function Chronicle({ news, careerPosts }: { news: NewsItem[]; careerPosts
         </div>
 
         <div className="mt-5">
-          <StopThePresses stories={stories} guest={guest} />
+          {desktop ? <StopThePresses stories={stories} guest={guest} /> : (
+            <section aria-label="Latest from the community" className="border-y-[3px] border-double border-[#2b2118] py-3">
+              <h2 className="!m-0 font-serif text-xl font-black !text-[#2b2118]">Fresh off the press</h2>
+              <ul className="list-none p-0 sm:columns-2 sm:gap-6">
+                {stories.filter(s => !s.external).slice(0, 8).map(s => {
+                  const locked = guest && s.href.startsWith('/community')
+                  return (
+                    <li key={s.id} className="break-inside-avoid border-b border-[#2b2118]/20 py-2 last:border-b-0">
+                      <Link href={locked ? '/auth/signin?callbackUrl=/community' : s.href} className="no-min-size block">
+                        <span className="block text-[10px] font-bold uppercase tracking-widest" style={{ color: COLUMNS[s.column].ink }}>{COLUMNS[s.column].name}</span>
+                        <span className="line-clamp-2 font-serif text-sm font-bold leading-snug">{s.title}</span>
+                        <span className="block text-[11px] text-[#6d5f52]">{s.byline}{locked ? ' · sign in to read' : ''}</span>
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
         </div>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-3 sm:divide-x sm:divide-[#2b2118]/30">

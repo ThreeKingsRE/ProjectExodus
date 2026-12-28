@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import { Users, Heart, BookOpen, Award } from 'lucide-react'
 import { FeatureShowcase } from '@/components/home/FeatureShowcase'
+import { YourTurn } from '@/components/home/YourTurn'
 import { OnboardingReminderBanner } from '@/components/onboarding/OnboardingReminderBanner'
 
 // Lazy-load heavy decorative components
@@ -22,6 +23,9 @@ export const metadata: Metadata = {
 }
 
 export default function Home() {
+  // The new tour below the hero: preview builds and local development only, until Stef says yes.
+  const tour = process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+
   const commandments = [
     {
       number: 1,
@@ -175,7 +179,7 @@ export default function Home() {
       </div>
 
       {/* Feature Showcase - Platform Overview */}
-      <FeatureShowcase />
+      {tour ? <YourTurn /> : <FeatureShowcase />}
 
       {/* Mission Statement */}
       <section className="py-16 md:py-28 bg-[var(--background)]">
@@ -210,7 +214,7 @@ export default function Home() {
       </section>
 
       {/* Team Structure */}
-      <section className="py-16 md:py-28 bg-[var(--background)]">
+      {!tour && <section className="py-16 md:py-28 bg-[var(--background)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-6 md:mb-14">
@@ -271,7 +275,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Business Philosophy */}
       <section className="scroll-mt-24 py-16 md:py-28 bg-[var(--background)]">
@@ -351,7 +355,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-28 bg-[var(--primary)] text-[var(--primary-foreground)]">
+      {!tour && <section className="py-16 md:py-28 bg-[var(--primary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-[var(--primary-foreground)] mb-4 md:mb-5" style={{
@@ -383,7 +387,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
     </div>
   )
