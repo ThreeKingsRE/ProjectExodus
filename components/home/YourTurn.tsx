@@ -132,7 +132,7 @@ export function YourTurn() {
             )}
           </Card>
 
-          <Card rgb="224,104,70" icon={Hammer} tag="Initiatives" said="Nobody’s got a better idea." title="Judge a real plan" className="col-span-2 sm:col-span-1">
+          <Card rgb="224,104,70" icon={Hammer} tag="Initiatives" said="Nobody’s got a better idea." title="Turn yours into action" className="col-span-2 sm:col-span-1">
             <img src="/images/riverknoll-renewal/accessible-front-door-tour-detail-20261214.webp" alt="Concept illustration from the Riverknoll Renewal proposal" loading="lazy" className="mt-2 aspect-[16/9] w-full rounded-lg object-cover" />
             <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">Riverknoll Renewal, a student proposal · concept illustration</p>
             <p className="mt-2 text-sm font-bold">Would you live here?</p>
