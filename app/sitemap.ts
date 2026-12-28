@@ -1,6 +1,11 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/db'
 import { isLinkLive } from '@/lib/features'
+import { publicProjectWhere } from '@/lib/projects/public-filter'
+
+// Rebuilt at most once a day, so new articles and initiatives appear without a deploy
+// and crawlers don't read the database on every visit.
+export const revalidate = 86400
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://projxodus.com'
@@ -94,7 +99,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }))
 
-    return [...staticPages, ...productPages, ...articlePages, ...vendorPages]
+    // Public initiatives the owner has not hidden
+    const projects = await prisma.project.findMany({
+      where: await publicProjectWhere(),
+      select: { slug: true, updatedAt: true },
+    })
+
+    const initiativePages = projects.map((project: { slug: string; updatedAt: Date }) => ({
+      url: `${baseUrl}/initiatives/${encodeURIComponent(project.slug)}`,
+      lastModified: project.updatedAt,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    }))
+
+    return [...staticPages, ...initiativePages, ...productPages, ...articlePages, ...vendorPages]
   } catch (error) {
     console.error('Error generating sitemap:', error)
     return staticPages
