@@ -104,7 +104,7 @@ const stops = [
     heading: 'The homes, opened up',
     note: '',
     renders: [
-      { file: 'axon-accessible-apartment-20261228', title: 'Accessible apartment', ratio: 1536 / 1024, alt: 'Cutaway from above of a long one-floor accessible apartment with a step-free entry, a living area, a kitchen with an island, a bathroom with grab bars and a roll-in shower, and a back room with a window' },
+      { file: 'axon-accessible-apartment-20261228', title: 'Accessible apartment · first floor, below the 1 bedroom', ratio: 1536 / 1024, alt: 'Cutaway from above of a long one-floor accessible apartment with a step-free entry, a living area, a kitchen with an island, a bathroom with grab bars and a roll-in shower, and a back room with a window' },
       { file: 'axon-1-bedroom-20261228', title: '1 bedroom', ratio: 1536 / 1024, alt: 'Cutaway from above of an upstairs one-bedroom home reached by its own stair, with a living room, a kitchen, a bathroom and a back room with a window' },
       { file: 'axon-2-bedroom-20261228', title: '2 bedroom', ratio: 1312 / 1199, alt: 'Two cutaways from above of a two-story two-bedroom home. The first shows the ground floor, with a kitchen, closets and a living room. The second shows both floors, with two bedrooms upstairs' },
     ],
