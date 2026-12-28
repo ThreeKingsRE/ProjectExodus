@@ -102,10 +102,11 @@ const stops = [
     id: 'axons',
     before: /^## What I hope it feels like/i,
     heading: 'The homes, opened up',
-    note: 'Two of the homes in the plan with the roof lifted off, so you can see how the rooms connect.',
+    note: '',
     renders: [
-      { file: 'axon-stacked-flats-20261222', title: 'Stacked flats · the upstairs home', ratio: 1536 / 1024, alt: 'Cutaway from above of two stacked flats with an orange exterior and two front doors. One door opens to a stair up to the top flat, which has a living room, a kitchen, a bathroom and a back room with a window' },
-      { file: 'axon-townhouse-20261222', title: 'Two-story townhouse · floor by floor', ratio: 1312 / 1199, alt: 'Two cutaways from above of a two-story townhouse. The first shows the ground floor alone, with a kitchen, a bathroom, closets and a living room. The second shows both floors, with two bedrooms and a bathroom upstairs' },
+      { file: 'axon-accessible-apartment-20261228', title: 'Accessible apartment', ratio: 1536 / 1024, alt: 'Cutaway from above of a long one-floor accessible apartment with a step-free entry, a living area, a kitchen with an island, a bathroom with grab bars and a roll-in shower, and a back room with a window' },
+      { file: 'axon-1-bedroom-20261228', title: '1 bedroom', ratio: 1536 / 1024, alt: 'Cutaway from above of an upstairs one-bedroom home reached by its own stair, with a living room, a kitchen, a bathroom and a back room with a window' },
+      { file: 'axon-2-bedroom-20261228', title: '2 bedroom', ratio: 1312 / 1199, alt: 'Two cutaways from above of a two-story two-bedroom home. The first shows the ground floor, with a kitchen, closets and a living room. The second shows both floors, with two bedrooms upstairs' },
     ],
   },
   {
@@ -181,21 +182,20 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
   if (!stop) return null
 
   if (stop.id === 'axons') {
-    // Two to a row at one height, each as wide as its own shape needs; one under the other on phones.
-    const rows = stop.renders.flatMap((_, i) => i % 2 ? [] : [stop.renders.slice(i, i + 2)])
+    // One row at one height, each as wide as its own shape needs; one under the other on phones.
+    // Captions only (Stef, Dec 28): the heading is there for screen readers.
     const group = stop.renders.map(({ file }) => `${renderImageStem(file)}.webp`)
     return (
       <section aria-labelledby="riverknoll-tour-axons" className={compact ? '' : 'my-5 sm:my-6'}>
-        <h3 id="riverknoll-tour-axons" className="text-base font-semibold leading-tight">{stop.heading}</h3>
-        <p className="mt-1 text-sm leading-6 text-[var(--init-mut,var(--muted-foreground))]">{stop.note}</p>
-        {rows.map((row, r) => <div key={r} className="mt-2 flex flex-col gap-1.5 sm:flex-row">
-          {row.map(({ file, title, alt, ratio }) => <figure key={file} style={{ flexGrow: ratio }} className="min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] sm:basis-0">
+        <h3 id="riverknoll-tour-axons" className="sr-only">{stop.heading}</h3>
+        <div className="flex flex-col gap-1.5 sm:flex-row">
+          {stop.renders.map(({ file, title, alt, ratio }) => <figure key={file} style={{ flexGrow: ratio }} className="min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] sm:basis-0">
             <RiverknollRenderLink href={`${renderImageStem(file)}.webp`} group={group}>
               <Image src={`${renderImageStem(file)}-small.webp`} unoptimized alt={alt} width={960} height={Math.round(960 / ratio)} className="h-auto w-full" />
             </RiverknollRenderLink>
             <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">{title}</figcaption>
           </figure>)}
-        </div>)}
+        </div>
       </section>
     )
   }

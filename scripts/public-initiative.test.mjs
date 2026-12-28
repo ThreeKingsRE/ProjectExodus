@@ -196,6 +196,6 @@ test('the axons sit under "Latest version of the plan" on previews only, outside
   assert.equal(placeRiverknollRenders(story, { axons: true }).find(stop => stop.id === 'axons').index, 2)
   assert.ok(!riverknollGallerySlides(null).some(slide => slide.src.includes('axon')))
   const axons = riverknollGroupSlides().filter(slide => slide.src.includes('axon'))
-  assert.equal(axons.length, 2)
+  assert.equal(axons.length, 3)
   for (const { src, ratio } of axons) { assert.ok(ratio > 1); assert.ok(existsSync(`public${src}`), src); assert.ok(existsSync(`public${src.replace('.webp', '-small.webp')}`), src) }
 })
