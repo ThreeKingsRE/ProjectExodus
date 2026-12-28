@@ -181,7 +181,7 @@ test('the Riverknoll slideshow is the campus tour, in the same order', async () 
   for (const src of foodshare) assert.ok(existsSync(`public${src}`), src)
 })
 
-test('the axons sit under "Latest version of the plan" on previews only, outside the tour and slideshow', async () => {
+test('the axons sit under "Latest version of the plan", outside the tour and slideshow', async () => {
   const { existsSync } = await import('node:fs')
   const rendersModule = await import('../components/projects/RiverknollConceptRenders.tsx')
   const { placeRiverknollRenders, riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
