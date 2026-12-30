@@ -101,7 +101,6 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
   const round = showWalkthrough ? 'rounded-lg' : 'rounded-full'
   const button = `inline-flex min-h-10 items-center justify-center gap-2 ${round} border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]`
   const primary = `inline-flex min-h-10 items-center justify-center gap-2 ${round} bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold`
-  const quiet = 'no-min-size inline-flex min-h-10 items-center text-sm font-medium text-[var(--init-mut)] underline-offset-4 hover:text-[var(--init-ink)] hover:underline'
   // The table of contents beside the story on wide screens (the story keeps two thirds).
   const timelineTitles = story ? parseTimeline(story.split(/\n\s*\n/).find(isTimelineBlock) ?? '').map(card => card.title) : []
   // The "come help" chapter is unnumbered on the page, so the outline skips it when counting.
@@ -147,14 +146,16 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
           <h1 className="mt-2 break-words sm:mt-3">{project.name}</h1>
           {project.tagline && <p className="mt-2 text-pretty text-base font-medium text-[var(--init-ink)] sm:mt-3 sm:text-xl">{project.tagline}</p>}
           <p className={`mt-3 max-w-xl break-words text-[var(--init-mut)] ${showWalkthrough ? 'init-body' : 'text-sm leading-6 sm:text-lg sm:leading-8'} ${hasCover ? '' : 'mx-auto'}`}><LinkedText text={project.description} linkClassName="font-semibold text-[var(--init-ink)] underline underline-offset-4 break-all" /></p>
-          {/* New page: one main action, one outlined, the rest as plain links. */}
-          {showWalkthrough ? <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6 sm:gap-y-2">
+          {/* New page: one main action, the rest outlined; Message and Share match Follow (Stef, Dec 30). */}
+          {showWalkthrough ? <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-6">
             <span className="flex gap-2 max-sm:w-full max-sm:[&>*]:flex-1">
               {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" title="Opens the survey in a new tab" style={{ color: 'var(--init-on-acc)' }} className={primary}>Take the survey</a>}
               <Join to={workspace} callbackUrl={path} title={signedIn ? 'Follow, discuss and see what the team shares' : 'Get updates from this initiative'} style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}>{signedIn ? 'Open workspace' : 'Follow'}</Join>
             </span>
-            <Join to={contact} callbackUrl={contact} title="Send the organizer a private message" className={quiet}>Message</Join>
-            <InitiativeShare slug={project.slug} name={project.name} className={quiet} label="Share" plain />
+            <span className="flex gap-2 max-sm:w-full max-sm:[&>:not(dialog)]:flex-1">
+              <Join to={contact} callbackUrl={contact} title="Send the organizer a private message" className={button}>Message</Join>
+              <InitiativeShare slug={project.slug} name={project.name} className={button} label="Share" plain />
+            </span>
           </div> : <div className={`mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap [&>:not(dialog)]:min-h-10 max-sm:[&>:not(dialog)]:px-3 max-sm:[&>:not(dialog)]:text-center max-sm:[&>:not(dialog)]:leading-tight ${hasCover ? '' : 'sm:justify-center'}`}>
             {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--init-on-acc)' }} className={primary}><ClipboardList size={16} /> Take the survey</a>}
             <Join to={workspace} callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}><Users size={16} /> {signedIn ? 'Open the workspace' : 'Follow this initiative'}</Join>
