@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { randomBytes } from 'crypto'
 import { prisma } from '@/lib/db'
 import { rateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { HOME_TOUR_ON } from '@/lib/features'
 import { storedQuestions } from '@/lib/projects/surveys-server'
 import { isAcceptingResponses, validateAnswers } from '@/lib/projects/surveys'
 
@@ -70,6 +71,8 @@ const notSent = (status: number, error = 'That didn’t send. Your words are sti
   NextResponse.json({ success: false, error }, { status })
 
 export async function POST(request: NextRequest) {
+  if (!HOME_TOUR_ON) return notSent(404, 'Not found.')
+
   const limit = await rateLimit(request, { id: 'community-question', limit: 5, windowSeconds: 3600 })
   if (!limit.success) return rateLimitResponse(limit.reset)
 

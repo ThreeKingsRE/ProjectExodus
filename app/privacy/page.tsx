@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@/components/ui/Card'
 import { ShieldCheck, Eye, Lock, Database, UserCheck, Bell, FileText, Mail } from 'lucide-react'
 import Link from 'next/link'
-import { SHOP_PAGES_LIVE } from '@/lib/features'
+import { SHOP_PAGES_LIVE, HOME_TOUR_ON } from '@/lib/features'
 import { Button } from '@/components/ui/Button'
 
 export default function PrivacyPage() {
@@ -20,10 +20,10 @@ export default function PrivacyPage() {
             ? 'When you create an account, make a purchase, or interact with our platform, you may provide us with information such as your name, email address, shipping address, phone number, and payment information (processed securely by our payment partners). You may also provide profile information, preferences, and content you post in our community forums.'
             : 'When you create an account or interact with our platform, you may provide us with information such as your name, email address, and (if you choose) a phone number or location on your profile. You may also provide profile information, preferences, learning progress, and content you post in our community forums.'
         },
-        {
+        ...(HOME_TOUR_ON ? [{
           subtitle: 'The Home Page Question',
           text: 'If you answer the question on the home page, we save what you wrote, the town if you give one, and the time. We do not ask for your name or email, and the answer is not linked to an account. The student team that runs the project reads the answers to decide which problems to work on. Please leave out names and private details.'
-        },
+        }] : []),
         {
           subtitle: 'Automatically Collected Information',
           text: 'We automatically collect certain information when you use our services, including your IP address, browser type, device information, pages visited, time spent on pages, referring URLs, and interaction with features. We use cookies and similar technologies to collect this information.'

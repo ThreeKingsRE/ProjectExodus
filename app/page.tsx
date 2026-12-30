@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { siteConfig } from '@/lib/metadata'
 import Link from 'next/link'
-import { SHOP_PAGES_LIVE } from '@/lib/features'
+import { SHOP_PAGES_LIVE, HOME_TOUR_ON } from '@/lib/features'
 import { Suspense } from 'react'
 import dynamic from 'next/dynamic'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
@@ -23,8 +23,7 @@ export const metadata: Metadata = {
 }
 
 export default function Home() {
-  // The new tour below the hero: preview builds and local development only, until Stef says yes.
-  const tour = process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+  const tour = HOME_TOUR_ON
 
   const commandments = [
     {
