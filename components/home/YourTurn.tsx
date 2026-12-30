@@ -30,10 +30,10 @@ const pill = (on: boolean) => `no-min-size rounded-full border px-3.5 py-2 text-
 const go = 'no-min-size mt-3 inline-flex items-center gap-1.5 text-sm font-bold'
 const field = 'w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-[16px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]'
 
-/** What people say, which turns into what somebody (the signed-in member, by name) does about it. */
+/** What people say. For a signed-in member it turns into what they, by account name, do about it. */
 function Flip({ said, does, rgb }: { said: string; does: string; rgb: string }) {
   const { data } = useSession()
-  const who = data?.user?.name?.trim().split(/\s+/)[0] || 'Somebody'
+  const who = data?.user?.name?.trim()
   const ref = useRef<HTMLParagraphElement>(null)
   const [turned, setTurned] = useState(false)
   useEffect(() => {
@@ -44,10 +44,11 @@ function Flip({ said, does, rgb }: { said: string; does: string; rgb: string }) 
     }, { threshold: 1 })
     if (ref.current) seen.observe(ref.current)
     return () => { clearTimeout(timer); seen.disconnect() }
-  }, [])
+  }, [who])
+  if (!who) return <p title="Sign in and your name takes Nobody’s place" className="relative mt-3 text-xs italic text-[var(--muted-foreground)] md:text-sm">“{said}”</p>
   const line = 'col-start-1 row-start-1 transition duration-700 motion-reduce:transition-none'
   return (
-    <p ref={ref} title={`People say “${said}” ${who} does ${does}.`} className="relative mt-3 grid text-xs md:text-sm">
+    <p ref={ref} title={`People say “${said}” ${who} does ${does}.`} className="relative mt-3 grid break-words text-xs md:text-sm">
       <span aria-hidden={turned} className={`${line} italic text-[var(--muted-foreground)] ${turned ? '-translate-y-2 opacity-0' : ''}`}>“{said}”</span>
       <span aria-hidden={!turned} className={`${line} font-extrabold ${turned ? '' : 'translate-y-2 opacity-0'}`} style={{ color: `color-mix(in srgb, rgb(${rgb}) 45%, var(--foreground))` }}>{who} does {does}.</span>
     </p>
@@ -74,6 +75,7 @@ function Card({ rgb, icon: Icon, tag, said, does, title, className = '', childre
 }
 
 export function YourTurn() {
+  const { status } = useSession()
   const [change, setChange] = useState('')
   const [why, setWhy] = useState('')
   const [town, setTown] = useState('')
@@ -170,8 +172,8 @@ export function YourTurn() {
 
         {/* The call */}
         <div className="mt-12 rounded-3xl px-5 py-10 text-center text-[#fff5ea] sm:mt-20 sm:px-10 sm:py-16" style={{ background: 'linear-gradient(135deg, #2f5f37, #7a3a24)' }}>
-          <h2 className="!mx-auto !my-0 max-w-3xl text-balance text-[1.6rem] font-black leading-[1.15] !text-[#fff5ea] sm:text-[2.5rem]">Be a part of changing the world as you change it around you.</h2>
-          <Link href="/auth/signup" title="Make a free account" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#fff5ea] px-10 py-4 text-base font-extrabold !text-[#2a1c12] sm:w-auto">Sign up free <ArrowRight className="h-5 w-5" aria-hidden /></Link>
+          <h2 className="!mx-auto !my-0 max-w-3xl text-balance text-[1.6rem] font-black leading-[1.15] !text-[#fff5ea] sm:text-[2.5rem]">Somebody CAN change it. BE the somebody who does.</h2>
+          {status !== 'authenticated' && <Link href="/auth/signup" title="Make a free account" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#fff5ea] px-10 py-4 text-base font-extrabold !text-[#2a1c12] sm:w-auto">Sign up free <ArrowRight className="h-5 w-5" aria-hidden /></Link>}
         </div>
       </div>
     </section>
