@@ -7,7 +7,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
-import { ArrowRight, BookOpen, Fish, GraduationCap, Hammer, Home, Landmark, MessageCircle, Share2, Trophy, type LucideIcon } from 'lucide-react'
+import qrcode from 'qrcode-generator'
+import { ArrowRight, BookOpen, Fish, GraduationCap, Hammer, Home, Landmark, MessageCircle, MessageSquare, Share2, Trophy, type LucideIcon } from 'lucide-react'
 import { PlaceSearch } from '@/components/meetings/PlaceSearch'
 
 const LEVELS = [
@@ -70,6 +71,41 @@ function Card({ rgb, icon: Icon, tag, said, does, title, className = '', childre
       {said && does && <Flip said={said} does={does} rgb={rgb} />}
       <h3 className={`!m-0 ${said ? '' : '!mt-3'} relative text-lg font-extrabold leading-tight text-[var(--foreground)] md:text-xl`}>{title}</h3>
       <div className="relative mt-1.5 flex flex-1 flex-col">{children}</div>
+    </div>
+  )
+}
+
+const SITE = 'https://www.projxodus.com'
+const INVITE = 'Somebody CAN change it. Come be the somebody who does:'
+
+/** For members: the two quickest ways to bring someone else in. */
+function Invite() {
+  const [copied, setCopied] = useState(false)
+  // Drawn here in the browser, so a scan goes straight to the site with no QR service in between.
+  const [code] = useState(() => {
+    const qr = qrcode(0, 'M')
+    qr.addData(SITE, 'Byte')
+    qr.make()
+    return `data:image/svg+xml,${encodeURIComponent(qr.createSvgTag({ cellSize: 8, margin: 16, scalable: true }))}`
+  })
+  const share = async () => {
+    if (navigator.share) {
+      await navigator.share({ title: 'Project Exodus', text: INVITE, url: SITE }).catch(() => {})
+      return
+    }
+    await navigator.clipboard.writeText(`${INVITE} ${SITE}`).then(() => setCopied(true)).catch(() => window.prompt('Copy this link', SITE))
+  }
+  const button = 'no-min-size inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-extrabold sm:w-64'
+  return (
+    <div className="mx-auto mt-8 grid max-w-2xl items-center gap-6 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-[#fff5ea]/25">
+      <div className="flex flex-col items-center gap-2 sm:pr-6">
+        <img src={code} alt="QR code for projxodus.com" title="Let someone scan this to open the site" width={160} height={160} className="h-40 w-40 rounded-xl bg-white" />
+        <p className="text-sm font-bold">Let them scan it</p>
+      </div>
+      <div className="flex flex-col items-center gap-3 sm:pl-6">
+        <button type="button" onClick={share} title="Send the site link to someone" className={`${button} bg-[#fff5ea] text-[#2a1c12]`}><Share2 className="h-5 w-5" aria-hidden /> <span aria-live="polite">{copied ? 'Link copied' : 'Share the link'}</span></button>
+        <a href={`sms:?&body=${encodeURIComponent(`${INVITE} ${SITE}`)}`} title="Opens a text message with the link" className={`${button} border border-[#fff5ea]/60 !text-[#fff5ea]`}><MessageSquare className="h-5 w-5" aria-hidden /> Text a friend</a>
+      </div>
     </div>
   )
 }
@@ -173,7 +209,7 @@ export function YourTurn() {
         {/* The call */}
         <div className="mt-12 rounded-3xl px-5 py-10 text-center text-[#fff5ea] sm:mt-20 sm:px-10 sm:py-16" style={{ background: 'linear-gradient(135deg, #2f5f37, #7a3a24)' }}>
           <h2 className="!mx-auto !my-0 max-w-3xl text-balance text-[1.6rem] font-black leading-[1.15] !text-[#fff5ea] sm:text-[2.5rem]">Somebody CAN change it. BE the somebody who does.</h2>
-          {status !== 'authenticated' && <Link href="/auth/signup" title="Make a free account" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#fff5ea] px-10 py-4 text-base font-extrabold !text-[#2a1c12] sm:w-auto">Sign up free <ArrowRight className="h-5 w-5" aria-hidden /></Link>}
+          {status === 'authenticated' ? <Invite /> : <Link href="/auth/signup" title="Make a free account" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#fff5ea] px-10 py-4 text-base font-extrabold !text-[#2a1c12] sm:w-auto">Sign up free <ArrowRight className="h-5 w-5" aria-hidden /></Link>}
         </div>
       </div>
     </section>
