@@ -63,6 +63,12 @@ const LEARNING_MODULE_MAPPING: Record<string, { name: string; categories: string
     { name: 'Certification & Carbon', categories: ['CERTIFICATION', 'CARBON', 'MASTERCLASS'] },
     { name: 'Renovation & Future', categories: ['RENOVATION', 'RESILIENCE', 'TECHNOLOGY', 'PRESERVATION', 'OPERATIONS', 'FUTURE'] },
   ],
+  'life-skills': [
+    { name: 'Know Where You Are', categories: ['SELF-REFLECTION'] },
+    { name: 'How You Think', categories: ['THINKING SKILLS', 'THINKING', 'DECISIONS', 'CREATIVE THINKING'] },
+    { name: 'How You Grow', categories: ['MOTIVATION', 'LEARNING SCIENCE', 'BIOLOGY AND HEALTH'] },
+    { name: 'Money and the World', categories: ['MONEY AND LIFE', 'WORLD AWARENESS'] },
+  ],
   'food-sovereignty': [
     { name: 'Foundations & Philosophy', categories: ['FOUNDATIONS', 'FOOD JUSTICE', 'EQUITY'] },
     { name: 'Urban Agriculture', categories: ['URBAN AGRICULTURE'] },

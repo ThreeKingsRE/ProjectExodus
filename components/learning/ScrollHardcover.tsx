@@ -31,6 +31,7 @@ export const BOOK_THEMES: Record<CoreTopic, CoverTheme> = {
   'zero-waste': { cloth: '#1f4440', clothDark: '#142f2c', foil: '#d6c48f' },
   'green-building': { cloth: '#3a4535', clothDark: '#283024', foil: '#dcc68e' },
   'food-sovereignty': { cloth: '#5a2324', clothDark: '#3e1718', foil: '#e0bf7c' },
+  'life-skills': { cloth: '#3b2f4a', clothDark: '#281f33', foil: '#dcc58f' },
 }
 
 // Line-art emblems (viewBox 0 0 100 100), drawn as strokes so they can be debossed
@@ -62,6 +63,11 @@ const EMBLEMS: Record<CoreTopic, string[]> = {
     'M24 44 V86 H76 V44',
     'M42 86 V64 H58 V86',
     'M58 40 C58 30 66 24 76 24 C76 34 70 40 58 40 Z',
+  ],
+  'life-skills': [
+    'M30 22 H64 a8 8 0 0 1 8 8 V86 H36 a8 8 0 0 1 -8 -8 V24',
+    'M28 78 a8 8 0 0 1 8 -8 H72',
+    'M42 36 H60 M42 46 H60 M42 56 H54',
   ],
   'food-sovereignty': [
     'M50 92 V18',

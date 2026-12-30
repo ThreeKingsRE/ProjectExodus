@@ -6,6 +6,9 @@ import { consumeHistoryPop, listenForHistoryPops, recordPage } from '@/lib/navig
 import dynamic from 'next/dynamic'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { KidsHeader } from '@/components/kids/KidsHeader'
+import { KidsFooter } from '@/components/kids/KidsFooter'
+import { onKidsHost } from '@/lib/kids/site'
 import { useScrollPosition } from '@/lib/hooks/useScrollPosition'
 
 // Lazy load decorative/non-critical components (client-only, no SSR)
@@ -75,9 +78,27 @@ export function MainLayoutWrapper({
   // Printable pages (a My Career portfolio for an interview): just the page
   const isPrintPage = /^\/career\/[^/]+\/print$/.test(pathname ?? '')
 
+  // Projxodus Kids (app/kids): the same sky and branches, with the kids' own header and footer,
+  // and no Sage, menus, notifications or anything social. On kids.projxodus.com the address bar
+  // can read "/" for the kids home, so the host decides too (same answer on server and browser).
+  const isKidsSite = pathname?.startsWith('/kids') || onKidsHost()
+
   if (isAdminRoute || isPrintPage) {
     // Admin pages - completely clean, no theming decorations
     return <>{children}</>
+  }
+
+  if (isKidsSite) {
+    return (
+      <>
+        {/* No sky or branches here: the kids site is low-stimulation by design (Stef, Dec 25) */}
+        <div className="relative z-10 kids-site">
+          <KidsHeader />
+          {children}
+          <KidsFooter />
+        </div>
+      </>
+    )
   }
 
   // Every other page type shares one tree, so the header (its menu, badges and live

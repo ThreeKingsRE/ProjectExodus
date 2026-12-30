@@ -44,7 +44,7 @@ function ResetForm() {
     )
   }
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form method="post" onSubmit={handleSubmit} className="space-y-4">
       <Input label="New password" type="password" name="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
       <Input label="Confirm new password" type="password" name="confirm" required value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" />
       <p className="text-xs text-theme-muted">At least 8 characters, with upper- and lowercase letters, a number and a symbol.</p>

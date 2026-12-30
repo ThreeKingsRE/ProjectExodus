@@ -128,6 +128,7 @@ export type CoreTopic =
   | 'zero-waste'
   | 'green-building'
   | 'food-sovereignty'
+  | 'life-skills'
 
 // Course-level accreditation for an entire topic (encompasses all modules)
 export interface CourseAccreditation {
@@ -170,6 +171,7 @@ import { regenerativeAgricultureModules } from './regenerative-agriculture'
 import { zeroWasteModules } from './zero-waste'
 import { greenBuildingModules } from './green-building'
 import { foodSovereigntyModules } from './food-sovereignty'
+import { lifeSkillsModules } from './life-skills'
 import { MODULE_EXPANSIONS } from './expanded'
 import { moduleProgressKeys } from '@/lib/learning/topicVolumes'
 
@@ -266,6 +268,14 @@ export const TOPICS: TopicDefinition[] = [
     icon: 'Leaf',
     color: 'terra',
     modules: foodSovereigntyModules
+  },
+  {
+    id: 'life-skills',
+    title: 'LIFE SKILLS',
+    description: 'How you think, decide, earn and grow: thinking tools, money basics and a plan for your own growth',
+    icon: 'Brain',
+    color: 'terra',
+    modules: lifeSkillsModules
   }
 ]
 

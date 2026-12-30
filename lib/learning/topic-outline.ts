@@ -1026,6 +1026,61 @@ export const TOPIC_OUTLINE: TopicOutline[] = [
         "passingScore": 80
       }
     ]
+  },
+  {
+    "id": "life-skills",
+    "modules": [
+      {
+        "id": "life-skills-where-am-i",
+        "slug": "where-am-i",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-metacognition",
+        "slug": "metacognition",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-cognitive-bias",
+        "slug": "cognitive-bias",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-decision-making",
+        "slug": "decision-making",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-procrastination",
+        "slug": "procrastination",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-neuroplasticity-habits",
+        "slug": "neuroplasticity-habits",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-epigenetics",
+        "slug": "epigenetics",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-financial-literacy",
+        "slug": "financial-literacy",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-geography-and-power",
+        "slug": "geography-and-power",
+        "passingScore": 75
+      },
+      {
+        "id": "life-skills-where-ideas-come-from",
+        "slug": "where-ideas-come-from",
+        "passingScore": 75
+      }
+    ]
   }
 ]
 

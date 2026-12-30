@@ -91,6 +91,20 @@ export const BOOK_PITCHES: Record<CoreTopic, Record<LearningLevel, string>> = {
     PHD:
       'An advanced treatment of food sovereignty scholarship and practice. It examines the concept\'s theoretical lineage and justice claims, agroecological and urban production, seed governance, cooperative economics and local markets, and food processing systems. The closing parts take up open questions in Indigenous food sovereignty, policy design, food system resilience and the financing of community controlled food systems.',
   },
+  'life-skills': {
+    ELEMENTARY:
+      'Your brain is always learning. In this book you will find out how to notice your own thinking, make good choices, start big jobs with one small step, and use money wisely. You will also learn to look back at how you are growing and plan your next step.',
+    MIDDLE_SCHOOL:
+      'How do you learn best, and why do smart people still make mistakes? This book explains how your mind takes shortcuts, how to make decisions on purpose, why we put things off, and how practice changes your brain. It also covers money basics, how geography shapes the world, where good ideas come from, and how to set goals and check in on your progress.',
+    HIGH_SCHOOL:
+      'This book is about the skills school often leaves out. It covers watching your own thinking, catching the biases that steer your choices, deciding well, beating procrastination, and building habits your brain will keep. It explains what epigenetics really says about genes and habits, how money works, how geography shapes power, and how insight happens, then gives you an honest three-month plan to grow on purpose.',
+    UNDERGRADUATE:
+      'An evidence-based introduction to the cognitive and practical skills behind learning and living well: metacognition, heuristics and biases, decision science, procrastination as emotion regulation, neuroplasticity and habit formation, epigenetics, personal finance, geography and power, and the psychology of insight. Each chapter separates findings that hold up from popular claims that did not replicate, and ends with structured reflection.',
+    GRADUATE:
+      'This volume treats self-directed growth as an applied science. It reviews research on metacognitive monitoring, dual-process accounts of judgment, debiasing and decision quality, self-regulation and procrastination, experience-dependent plasticity and habit automaticity, environmental epigenetics, household finance, geographic determinants of power, and creative cognition, with attention to effect sizes, replication and limits.',
+    PHD:
+      'An advanced survey of the science behind thinking, deciding and changing. It examines metacognition and calibration, the heuristics-and-biases program and its critiques, decision analysis, self-regulation failure, mechanisms and constraints of adult plasticity, the evidence base and open questions of environmental epigenetics, behavioral household finance, geography in political economy, and the cognitive neuroscience of insight.',
+  },
 }
 
 /** "What you'll learn": three outcomes for the whole book, at each reading level. */
@@ -142,5 +156,13 @@ export const BOOK_OUTCOMES: Record<CoreTopic, Record<LearningLevel, string[]>> =
     UNDERGRADUATE: ['Foundations of food sovereignty, justice and equity', 'Urban agriculture, seed systems, agroecology and cooperatives', 'Indigenous food knowledge and food system policy'],
     GRADUATE: ['Theory and politics of food sovereignty', 'Agroecological production, seed governance and cooperative economics', 'Indigenous food systems, governance and food system planning'],
     PHD: ['The theoretical lineage and justice claims of food sovereignty', 'Evidence on agroecology, seed governance and local market structures', 'Open questions in Indigenous food sovereignty, resilience and finance'],
+  },
+  'life-skills': {
+    ELEMENTARY: ['How to notice what your brain is thinking', 'How to start big jobs and keep practicing', 'How to save money and plan your next step'],
+    MIDDLE_SCHOOL: ['How your mind takes shortcuts and how to choose on purpose', 'Why we put things off and how habits grow', 'Money basics and how to set goals and check in'],
+    HIGH_SCHOOL: ['Metacognition, biases and better decisions', 'Procrastination, neuroplasticity, habits and what epigenetics really says', 'How money works, how geography shapes power, and a three-month growth plan'],
+    UNDERGRADUATE: ['Metacognition, heuristics and decision science', 'Self-regulation, plasticity, habits and epigenetics', 'Personal finance, geography and power, insight and structured reflection'],
+    GRADUATE: ['Metacognitive monitoring, debiasing and decision quality', 'Self-regulation, plasticity and environmental epigenetics', 'Household finance, geographic political economy and creative cognition'],
+    PHD: ['Calibration, the heuristics-and-biases program and its critiques', 'Mechanisms and limits of plasticity and environmental epigenetics', 'Open questions in household finance, geography and the neuroscience of insight'],
   },
 }

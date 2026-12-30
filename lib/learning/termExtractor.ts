@@ -268,6 +268,18 @@ export const KEY_TERMS_BY_TOPIC: Record<string, ExtractedTerm[]> = {
     { id: 'regen-9', term: 'Mycorrhizae', definition: 'Beneficial fungi that help plants absorb nutrients', source: 'manual' },
     { id: 'regen-10', term: 'Humus', definition: 'Dark, nutrient rich organic matter in soil', source: 'manual' },
   ],
+  'life-skills': [
+    { id: 'life-1', term: 'Metacognition', definition: "Thinking about and steering your own thinking and learning", source: 'manual' },
+    { id: 'life-2', term: 'Cognitive Bias', definition: "A predictable shortcut in thinking that can lead to errors", source: 'manual' },
+    { id: 'life-3', term: 'Confirmation Bias', definition: "Favoring information that fits what you already believe", source: 'manual' },
+    { id: 'life-4', term: 'Sunk Cost', definition: "Money, time or effort already spent that can't be recovered", source: 'manual' },
+    { id: 'life-5', term: 'Procrastination', definition: "Putting off a task even though delay may make things worse", source: 'manual' },
+    { id: 'life-6', term: 'Neuroplasticity', definition: "The brain's ability to change its connections with experience", source: 'manual' },
+    { id: 'life-7', term: 'Habit', definition: "A behavior triggered automatically by a familiar cue", source: 'manual' },
+    { id: 'life-8', term: 'Epigenetics', definition: "Changes in how genes are switched on or off without changing DNA", source: 'manual' },
+    { id: 'life-9', term: 'Compound Interest', definition: "Interest earned on both the original amount and past interest", source: 'manual' },
+    { id: 'life-10', term: 'Budget', definition: "A plan for how money coming in will be spent and saved", source: 'manual' },
+  ],
   'zero-waste': [
     { id: 'zero-1', term: 'Circular Economy', definition: 'System where waste is eliminated through reuse and recycling', source: 'manual' },
     { id: 'zero-2', term: 'Composting', definition: 'Turning food scraps into nutrient rich soil', source: 'manual' },

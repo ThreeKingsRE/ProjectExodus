@@ -3,6 +3,7 @@ import { LEARNING_LEVELS, type LearningLevel } from '@/types/learning'
 import { BOOK_PITCHES, BOOK_OUTCOMES } from '@/lib/learning/bookPitches'
 import { getVolumeCount } from '@/lib/learning/topicVolumes'
 import { groupLessonsIntoLearningModules } from './TopicBookBrowser'
+import { HIGH_SCHOOL_OPENERS } from '@/lib/kids/story/high-school'
 
 /** "About this book": the inside-cover pitch above the table of contents. */
 export function BookBlurb({ topic, level }: { topic: TopicDefinition; level: LearningLevel }) {
@@ -33,6 +34,11 @@ export function BookBlurb({ topic, level }: { topic: TopicDefinition; level: Lea
         <p className="relative mx-auto mt-4 max-w-2xl font-serif text-[15px] leading-7 text-[var(--foreground)] sm:text-base sm:leading-8">
           {pitch}
         </p>
+        {level === 'HIGH_SCHOOL' && HIGH_SCHOOL_OPENERS[topic.id] && (
+          <p className="relative mx-auto mt-4 max-w-2xl rounded-xl bg-[var(--muted)] px-4 py-3 text-left text-sm leading-6 text-[var(--foreground)]">
+            {HIGH_SCHOOL_OPENERS[topic.id].text}
+          </p>
+        )}
         {outcomes.length > 0 && (
           <div className="relative mx-auto mt-6 max-w-xl text-left">
             <h3 style={{ fontSize: '0.7rem', lineHeight: 1.4 }} className="mb-2 text-center font-semibold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">What you&apos;ll learn</h3>
