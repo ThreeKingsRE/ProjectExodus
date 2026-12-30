@@ -9,16 +9,6 @@ import Link from 'next/link'
 import { ArrowRight, BookOpen, Fish, GraduationCap, Hammer, Home, Landmark, MessageCircle, Share2, Trophy, type LucideIcon } from 'lucide-react'
 import { PlaceSearch } from '@/components/meetings/PlaceSearch'
 
-const SAID = [
-  { say: 'Nobody cares.', answer: 'Be the nobody that’s the somebody who does.' },
-  { say: 'Nobody gives a shit.', answer: 'Then be the nobody who does.' },
-  { say: 'Nobody listens.', answer: 'Be the nobody who listens first.' },
-  { say: 'What can one person do?', answer: 'Start. Then you’re not just one.' },
-  { say: 'Someone should do something.', answer: 'You’re someone.' },
-  { say: 'It is what it is.', answer: 'It is what we make it.' },
-  { say: 'It’ll never change.', answer: 'Not if every nobody stays home.' },
-]
-
 const LEVELS = [
   { name: 'Elementary', text: 'A rain garden is a garden in a low spot. When it rains, water goes there and soaks into the ground instead of making puddles in the street.' },
   { name: 'High school', text: 'A rain garden is a shallow, planted dip that catches runoff from roofs and pavement, so water soaks into the soil instead of rushing into storm drains and streams.' },
@@ -59,7 +49,6 @@ function Card({ rgb, icon: Icon, tag, said, title, className = '', children }: {
 }
 
 export function YourTurn() {
-  const [said, setSaid] = useState(0)
   const [change, setChange] = useState('')
   const [why, setWhy] = useState('')
   const [town, setTown] = useState('')
@@ -90,17 +79,7 @@ export function YourTurn() {
   return (
     <section aria-label="Your turn" className="bg-[var(--background)] px-3 py-14 text-[var(--foreground)] sm:px-8 sm:py-24">
       <div className="mx-auto max-w-5xl">
-        {/* What people say */}
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Ever said this? Tap one.</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {SAID.map((s, i) => <button key={s.say} type="button" title="See what we’d say back" aria-pressed={said === i} onClick={() => setSaid(i)} className={pill(said === i)}>{s.say}</button>)}
-          </div>
-          <div aria-live="polite" className="mt-8 flex min-h-[7.5rem] flex-col items-center justify-center sm:min-h-[10rem]">
-            <p className="text-lg italic text-[var(--muted-foreground)]">“{SAID[said].say}”</p>
-            <p className="mt-2 max-w-2xl text-balance text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl">{SAID[said].answer}</p>
-          </div>
-        </div>
+        <h2 className="!mx-auto !my-0 max-w-3xl text-balance text-center text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl">Be the nobody that’s the somebody who does.</h2>
 
         <div className="mt-10 grid grid-cols-2 gap-2.5 md:gap-4 lg:grid-cols-3">
           {/* The big card: one question for every first-timer */}
@@ -166,12 +145,8 @@ export function YourTurn() {
 
         {/* The call */}
         <div className="mt-12 rounded-3xl px-5 py-10 text-center text-[#fff5ea] sm:mt-20 sm:px-10 sm:py-16" style={{ background: 'linear-gradient(135deg, #2f5f37, #7a3a24)' }}>
-          <h2 className="!m-0 text-balance text-[1.6rem] font-black leading-[1.15] !text-[#fff5ea] sm:text-[2.5rem]"><span className="block text-balance">Nobody’s coming to fix it.</span><span className="block text-balance">Be the nobody that’s the somebody who does.</span></h2>
-          <p className="mt-4 text-sm text-[#f3e2d4] sm:text-lg">Be as big a part of changing the world as you want to be.</p>
-          <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
-            <Link href="/auth/signup" title="Free account" className="rounded-xl bg-[#fff5ea] px-6 py-3.5 text-sm font-extrabold !text-[#2a1c12]">Make your first move</Link>
-            <Link href="/initiatives/new" title="Start your own initiative" className="rounded-xl border border-white/45 px-6 py-3.5 text-sm font-bold !text-[#fff5ea]">Start an initiative</Link>
-          </div>
+          <h2 className="!mx-auto !my-0 max-w-3xl text-balance text-[1.6rem] font-black leading-[1.15] !text-[#fff5ea] sm:text-[2.5rem]">Be a part of changing the world as you change it around you.</h2>
+          <Link href="/auth/signup" title="Make a free account" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#fff5ea] px-10 py-4 text-base font-extrabold !text-[#2a1c12] sm:w-auto">Sign up free <ArrowRight className="h-5 w-5" aria-hidden /></Link>
         </div>
       </div>
     </section>
