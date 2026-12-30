@@ -97,14 +97,14 @@ function Invite() {
   }
   const button = 'no-min-size inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-extrabold sm:w-64'
   return (
-    <div className="mx-auto mt-8 grid max-w-2xl items-center gap-6 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-[#fff5ea]/25">
+    <div className="mx-auto mt-8 grid max-w-2xl items-center gap-6 sm:grid-cols-2 sm:gap-0">
       <div className="flex flex-col items-center gap-2 sm:pr-6">
         <img src={code} alt="QR code for projxodus.com" title="Let someone scan this to open the site" width={160} height={160} className="h-40 w-40 rounded-xl bg-white" />
         <p className="text-sm font-bold">Let them scan it</p>
       </div>
-      <div className="flex flex-col items-center gap-3 sm:pl-6">
+      <div className="flex flex-col items-center gap-3 sm:border-l sm:pl-6" style={{ borderColor: 'rgba(255,245,234,0.3)' }}>
         <button type="button" onClick={share} title="Send the site link to someone" className={`${button} bg-[#fff5ea] text-[#2a1c12]`}><Share2 className="h-5 w-5" aria-hidden /> <span aria-live="polite">{copied ? 'Link copied' : 'Share the link'}</span></button>
-        <a href={`sms:?&body=${encodeURIComponent(`${INVITE} ${SITE}`)}`} title="Opens a text message with the link" className={`${button} border border-[#fff5ea]/60 !text-[#fff5ea]`}><MessageSquare className="h-5 w-5" aria-hidden /> Text a friend</a>
+        <a href={`sms:?&body=${encodeURIComponent(`${INVITE} ${SITE}`)}`} title="Opens a text message with the link" className={`${button} border !text-[#fff5ea]`} style={{ borderColor: 'rgba(255,245,234,0.65)' }}><MessageSquare className="h-5 w-5" aria-hidden /> Text a friend</a>
       </div>
     </div>
   )
