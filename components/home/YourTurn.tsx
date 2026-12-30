@@ -10,7 +10,7 @@ import { ArrowRight, BookOpen, Fish, GraduationCap, Hammer, Home, Landmark, Mess
 import { PlaceSearch } from '@/components/meetings/PlaceSearch'
 
 const SAID = [
-  { say: 'Nobody cares.', answer: 'Be the nobody that’s the somebody who cares.' },
+  { say: 'Nobody cares.', answer: 'Be the nobody that’s the somebody who does.' },
   { say: 'Nobody gives a shit.', answer: 'Then be the nobody who does.' },
   { say: 'Nobody listens.', answer: 'Be the nobody who listens first.' },
   { say: 'What can one person do?', answer: 'Start. Then you’re not just one.' },
@@ -27,12 +27,12 @@ const LEVELS = [
 ]
 
 // The rest of the site, each card answering something people say.
-const ROOMS: { said: string; title: string; line: string; tag: string; href: string; icon: LucideIcon; rgb: string; wide?: boolean }[] = [
-  { said: 'Nobody listens.', title: 'Say it out loud', line: 'Talk in the forum, comment on plans, read what’s happening.', tag: 'Community', href: '/community', icon: MessageCircle, rgb: '224,104,70' },
-  { said: 'Nobody’s gonna help.', title: 'Find your people', line: 'Find members by their profiles and get in touch about a project.', tag: 'Network', href: '/network', icon: Share2, rgb: '70,179,179' },
+const ROOMS: { said?: string; title: string; line: string; tag: string; href: string; icon: LucideIcon; rgb: string; wide?: boolean }[] = [
+  { said: 'Nobody will listen.', title: 'Say it out loud', line: 'Talk in the forum, comment on plans, read what’s happening.', tag: 'Community', href: '/community', icon: MessageCircle, rgb: '224,104,70' },
+  { said: 'Nobody cares.', title: 'Find your people', line: 'Find members by their profiles and get in touch about a project.', tag: 'Network', href: '/network', icon: Share2, rgb: '70,179,179' },
   { said: 'Nobody notices.', title: 'We notice', line: 'Points, badges and streaks for showing up.', tag: 'Achievements', href: '/dashboard', icon: Trophy, rgb: '232,170,70' },
-  { said: 'I’m just a nobody.', title: 'Make your mark', line: 'Design your own fish, and give it a tank that shows what you’ve done.', tag: 'My Tank', href: '/my/volition', icon: Fish, rgb: '95,191,114' },
-  { said: 'Nobody has time to read all that.', title: 'Start with one', line: 'Articles and case studies on food, water and energy.', tag: 'Articles', href: '/articles', icon: BookOpen, rgb: '180,138,214', wide: true },
+  { title: 'Make your mark', line: 'Design your own fish, fill your tank, and use it to network with people.', tag: 'My Tank', href: '/my/volition', icon: Fish, rgb: '95,191,114' },
+  { said: 'Nobody will read it.', title: 'Write it anyway', line: 'Read articles and case studies on food, water and energy, or write your own.', tag: 'Articles', href: '/articles', icon: BookOpen, rgb: '180,138,214', wide: true },
 ]
 
 const pill = (on: boolean) => `no-min-size rounded-full border px-3.5 py-2 text-sm font-bold transition-colors ${on ? 'border-[var(--primary)] bg-[var(--primary)]/20' : 'border-[var(--border)] hover:border-[var(--primary)]'} text-[var(--foreground)]`
@@ -40,7 +40,7 @@ const go = 'no-min-size mt-3 inline-flex items-center gap-1.5 text-sm font-bold'
 const field = 'w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-[16px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]'
 
 /** A card of the grid: tinted in its own colour, with a big faint icon behind it. */
-function Card({ rgb, icon: Icon, tag, said, title, className = '', children }: { rgb: string; icon: LucideIcon; tag: string; said: string; title: string; className?: string; children: React.ReactNode }) {
+function Card({ rgb, icon: Icon, tag, said, title, className = '', children }: { rgb: string; icon: LucideIcon; tag: string; said?: string; title: string; className?: string; children: React.ReactNode }) {
   return (
     <div className={`group relative flex flex-col rounded-2xl border border-[var(--border)] p-4 transition-shadow duration-300 hover:shadow-[0_14px_36px_-16px_rgba(0,0,0,0.6)] md:p-6 ${className}`}
       style={{ background: `linear-gradient(145deg, rgba(${rgb},0.16), rgba(${rgb},0.04) 55%, transparent), var(--card)` }}>
@@ -48,11 +48,11 @@ function Card({ rgb, icon: Icon, tag, said, title, className = '', children }: {
         <Icon className="absolute -right-4 -top-4 h-28 w-28 rotate-12 opacity-[0.09] transition-transform duration-500 group-hover:rotate-0" style={{ color: `rgb(${rgb})` }} />
       </span>
       <div className="relative flex items-center gap-2.5">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl" style={{ background: `rgba(${rgb},0.15)` }}><Icon className="h-5 w-5" style={{ color: `rgb(${rgb})` }} aria-hidden /></span>
-        <span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" style={{ background: `rgba(${rgb},0.12)`, color: `rgb(${rgb})` }}>{tag}</span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl" style={{ background: `rgba(${rgb},0.15)` }}><Icon className="h-5 w-5" style={{ color: `color-mix(in srgb, rgb(${rgb}) 65%, var(--foreground))` }} aria-hidden /></span>
+        <span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" style={{ background: `rgba(${rgb},0.16)`, color: `color-mix(in srgb, rgb(${rgb}) 45%, var(--foreground))` }}>{tag}</span>
       </div>
-      <p className="relative mt-3 text-xs italic text-[var(--muted-foreground)] line-through md:text-sm" style={{ textDecorationColor: `rgb(${rgb})` }}>“{said}”</p>
-      <h3 className="!m-0 relative text-lg font-extrabold leading-tight text-[var(--foreground)] md:text-xl">{title}</h3>
+      {said && <p className="relative mt-3 text-xs italic text-[var(--muted-foreground)] md:text-sm">“{said}”</p>}
+      <h3 className={`!m-0 ${said ? '' : '!mt-3'} relative text-lg font-extrabold leading-tight text-[var(--foreground)] md:text-xl`}>{title}</h3>
       <div className="relative mt-1.5 flex flex-1 flex-col">{children}</div>
     </div>
   )
@@ -97,7 +97,7 @@ export function YourTurn() {
             {SAID.map((s, i) => <button key={s.say} type="button" title="See what we’d say back" aria-pressed={said === i} onClick={() => setSaid(i)} className={pill(said === i)}>{s.say}</button>)}
           </div>
           <div aria-live="polite" className="mt-8 flex min-h-[7.5rem] flex-col items-center justify-center sm:min-h-[10rem]">
-            <p className="text-lg italic text-[var(--muted-foreground)] line-through decoration-[#c24f31] decoration-2">“{SAID[said].say}”</p>
+            <p className="text-lg italic text-[var(--muted-foreground)]">“{SAID[said].say}”</p>
             <p className="mt-2 max-w-2xl text-balance text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl">{SAID[said].answer}</p>
           </div>
         </div>
@@ -132,7 +132,7 @@ export function YourTurn() {
             )}
           </Card>
 
-          <Card rgb="224,104,70" icon={Hammer} tag="Initiatives" said="Nobody’s got a better idea." title="Turn yours into action" className="col-span-2 sm:col-span-1">
+          <Card rgb="224,104,70" icon={Hammer} tag="Initiatives" said="Nobody’s trying to solve it." title="Turn yours into action" className="col-span-2 sm:col-span-1">
             <img src="/images/riverknoll-renewal/accessible-front-door-tour-detail-20261214.webp" alt="Concept illustration from the Riverknoll Renewal proposal" loading="lazy" className="mt-2 aspect-[16/9] w-full rounded-lg object-cover" />
             <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">Riverknoll Renewal, a student proposal · concept illustration</p>
             <p className="mt-2 text-sm font-bold">Would you live here?</p>
@@ -142,7 +142,7 @@ export function YourTurn() {
             <Link href="/initiatives/riverknoll-renewal" title="Read the proposal and answer its survey" className={`${go} text-[var(--primary)]`}>{vote === null ? 'See the plan' : vote === 'Yes' ? 'Tell them what you like' : 'Tell them what you’d change'} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </Card>
 
-          <Card rgb="70,179,179" icon={GraduationCap} tag="Learning Academy" said="Nobody taught us this." title="Learn it your way" className="col-span-2 sm:col-span-1">
+          <Card rgb="70,179,179" icon={GraduationCap} tag="Learning Academy" said="Nobody taught me." title="Learn it your way" className="col-span-2 sm:col-span-1">
             <div className="mt-1 flex flex-wrap gap-1.5">
               {LEVELS.map((l, i) => <button key={l.name} type="button" title={`Read it at ${l.name} level`} aria-pressed={level === i} onClick={() => setLevel(i)} className={pill(level === i)}>{l.name}</button>)}
             </div>
@@ -166,7 +166,7 @@ export function YourTurn() {
 
         {/* The call */}
         <div className="mt-12 rounded-3xl px-5 py-10 text-center text-[#fff5ea] sm:mt-20 sm:px-10 sm:py-16" style={{ background: 'linear-gradient(135deg, #2f5f37, #7a3a24)' }}>
-          <h2 className="!m-0 text-balance text-[1.6rem] font-black leading-[1.15] !text-[#fff5ea] sm:text-[2.5rem]"><span className="block text-balance">Nobody’s coming to fix it.</span><span className="block text-balance">Be the nobody that’s the somebody who cares.</span></h2>
+          <h2 className="!m-0 text-balance text-[1.6rem] font-black leading-[1.15] !text-[#fff5ea] sm:text-[2.5rem]"><span className="block text-balance">Nobody’s coming to fix it.</span><span className="block text-balance">Be the nobody that’s the somebody who does.</span></h2>
           <p className="mt-4 text-sm text-[#f3e2d4] sm:text-lg">Be as big a part of changing the world as you want to be.</p>
           <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
             <Link href="/auth/signup" title="Free account" className="rounded-xl bg-[#fff5ea] px-6 py-3.5 text-sm font-extrabold !text-[#2a1c12]">Make your first move</Link>
