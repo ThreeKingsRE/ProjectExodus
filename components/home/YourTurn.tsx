@@ -4,8 +4,9 @@
 // visitor try four small things. Preview builds only for now (see app/page.tsx).
 // The question card saves to a survey (app/api/community-question); the other taps are not saved.
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useSession } from 'next-auth/react'
 import { ArrowRight, BookOpen, Fish, GraduationCap, Hammer, Home, Landmark, MessageCircle, Share2, Trophy, type LucideIcon } from 'lucide-react'
 import { PlaceSearch } from '@/components/meetings/PlaceSearch'
 
@@ -17,20 +18,44 @@ const LEVELS = [
 ]
 
 // The rest of the site, each card answering something people say.
-const ROOMS: { said?: string; title: string; line: string; tag: string; href: string; icon: LucideIcon; rgb: string; wide?: boolean }[] = [
-  { said: 'Nobody will listen.', title: 'Say it out loud', line: 'Talk in the forum, comment on plans, read what’s happening.', tag: 'Community', href: '/community', icon: MessageCircle, rgb: '224,104,70' },
-  { said: 'Nobody cares.', title: 'Find your people', line: 'Find members by their profiles and get in touch about a project.', tag: 'Network', href: '/network', icon: Share2, rgb: '70,179,179' },
-  { said: 'Nobody notices.', title: 'We notice', line: 'Points, badges and streaks for showing up.', tag: 'Achievements', href: '/dashboard', icon: Trophy, rgb: '232,170,70' },
+const ROOMS: { said?: string; does?: string; title: string; line: string; tag: string; href: string; icon: LucideIcon; rgb: string; wide?: boolean }[] = [
+  { said: 'Nobody will listen.', does: 'listen', title: 'Say it out loud', line: 'Talk in the forum, comment on plans, read what’s happening.', tag: 'Community', href: '/community', icon: MessageCircle, rgb: '224,104,70' },
+  { said: 'Nobody cares.', does: 'care', title: 'Find your people', line: 'Find members by their profiles and get in touch about a project.', tag: 'Network', href: '/network', icon: Share2, rgb: '70,179,179' },
+  { said: 'Nobody notices.', does: 'notice', title: 'We notice', line: 'Points, badges and streaks for showing up.', tag: 'Achievements', href: '/dashboard', icon: Trophy, rgb: '232,170,70' },
   { title: 'Make your mark', line: 'Design your own fish, fill your tank, and use it to network with people.', tag: 'My Tank', href: '/my/volition', icon: Fish, rgb: '95,191,114' },
-  { said: 'Nobody will read it.', title: 'Write it anyway', line: 'Read articles and case studies on food, water and energy, or write your own.', tag: 'Articles', href: '/articles', icon: BookOpen, rgb: '180,138,214', wide: true },
+  { said: 'Nobody will read it.', does: 'read it', title: 'Write it anyway', line: 'Read articles and case studies on food, water and energy, or write your own.', tag: 'Articles', href: '/articles', icon: BookOpen, rgb: '180,138,214', wide: true },
 ]
 
 const pill = (on: boolean) => `no-min-size rounded-full border px-3.5 py-2 text-sm font-bold transition-colors ${on ? 'border-[var(--primary)] bg-[var(--primary)]/20' : 'border-[var(--border)] hover:border-[var(--primary)]'} text-[var(--foreground)]`
 const go = 'no-min-size mt-3 inline-flex items-center gap-1.5 text-sm font-bold'
 const field = 'w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-[16px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]'
 
+/** What people say, which turns into what somebody (the signed-in member, by name) does about it. */
+function Flip({ said, does, rgb }: { said: string; does: string; rgb: string }) {
+  const { data } = useSession()
+  const who = data?.user?.name?.trim().split(/\s+/)[0] || 'Somebody'
+  const ref = useRef<HTMLParagraphElement>(null)
+  const [turned, setTurned] = useState(false)
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>
+    const seen = new IntersectionObserver(([e]) => {
+      clearTimeout(timer)
+      if (e.isIntersecting) timer = setTimeout(() => { setTurned(true); seen.disconnect() }, 1800)
+    }, { threshold: 1 })
+    if (ref.current) seen.observe(ref.current)
+    return () => { clearTimeout(timer); seen.disconnect() }
+  }, [])
+  const line = 'col-start-1 row-start-1 transition duration-700 motion-reduce:transition-none'
+  return (
+    <p ref={ref} title={`People say “${said}” ${who} does ${does}.`} className="relative mt-3 grid text-xs md:text-sm">
+      <span aria-hidden={turned} className={`${line} italic text-[var(--muted-foreground)] ${turned ? '-translate-y-2 opacity-0' : ''}`}>“{said}”</span>
+      <span aria-hidden={!turned} className={`${line} font-extrabold ${turned ? '' : 'translate-y-2 opacity-0'}`} style={{ color: `color-mix(in srgb, rgb(${rgb}) 45%, var(--foreground))` }}>{who} does {does}.</span>
+    </p>
+  )
+}
+
 /** A card of the grid: tinted in its own colour, with a big faint icon behind it. */
-function Card({ rgb, icon: Icon, tag, said, title, className = '', children }: { rgb: string; icon: LucideIcon; tag: string; said?: string; title: string; className?: string; children: React.ReactNode }) {
+function Card({ rgb, icon: Icon, tag, said, does, title, className = '', children }: { rgb: string; icon: LucideIcon; tag: string; said?: string; does?: string; title: string; className?: string; children: React.ReactNode }) {
   return (
     <div className={`group relative flex flex-col rounded-2xl border border-[var(--border)] p-4 transition-shadow duration-300 hover:shadow-[0_14px_36px_-16px_rgba(0,0,0,0.6)] md:p-6 ${className}`}
       style={{ background: `linear-gradient(145deg, rgba(${rgb},0.16), rgba(${rgb},0.04) 55%, transparent), var(--card)` }}>
@@ -41,7 +66,7 @@ function Card({ rgb, icon: Icon, tag, said, title, className = '', children }: {
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl" style={{ background: `rgba(${rgb},0.15)` }}><Icon className="h-5 w-5" style={{ color: `color-mix(in srgb, rgb(${rgb}) 65%, var(--foreground))` }} aria-hidden /></span>
         <span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" style={{ background: `rgba(${rgb},0.16)`, color: `color-mix(in srgb, rgb(${rgb}) 45%, var(--foreground))` }}>{tag}</span>
       </div>
-      {said && <p className="relative mt-3 text-xs italic text-[var(--muted-foreground)] md:text-sm">“{said}”</p>}
+      {said && does && <Flip said={said} does={does} rgb={rgb} />}
       <h3 className={`!m-0 ${said ? '' : '!mt-3'} relative text-lg font-extrabold leading-tight text-[var(--foreground)] md:text-xl`}>{title}</h3>
       <div className="relative mt-1.5 flex flex-1 flex-col">{children}</div>
     </div>
@@ -83,7 +108,7 @@ export function YourTurn() {
 
         <div className="mt-10 grid grid-cols-2 gap-2.5 md:gap-4 lg:grid-cols-3">
           {/* The big card: one question for every first-timer */}
-          <Card rgb="95,191,114" icon={Home} tag="Start here · no account" said="Nobody ever asks me." title="We’re asking." className="col-span-2 lg:row-span-2">
+          <Card rgb="95,191,114" icon={Home} tag="Start here · no account" said="Nobody ever asks me." does="ask" title="We’re asking." className="col-span-2 lg:row-span-2">
             {sent ? (
               <div role="status" className="mt-4 rounded-xl border border-dashed border-[var(--border)] p-5">
                 <p className="text-lg font-bold">Heard. Thank you.</p>
@@ -111,7 +136,7 @@ export function YourTurn() {
             )}
           </Card>
 
-          <Card rgb="224,104,70" icon={Hammer} tag="Initiatives" said="Nobody’s trying to solve it." title="Turn yours into action" className="col-span-2 sm:col-span-1">
+          <Card rgb="224,104,70" icon={Hammer} tag="Initiatives" said="Nobody’s trying to solve it." does="try to solve it" title="Turn yours into action" className="col-span-2 sm:col-span-1">
             <img src="/images/riverknoll-renewal/accessible-front-door-tour-detail-20261214.webp" alt="Concept illustration from the Riverknoll Renewal proposal" loading="lazy" className="mt-2 aspect-[16/9] w-full rounded-lg object-cover" />
             <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">Riverknoll Renewal, a student proposal · concept illustration</p>
             <p className="mt-2 text-sm font-bold">Would you live here?</p>
@@ -121,7 +146,7 @@ export function YourTurn() {
             <Link href="/initiatives/riverknoll-renewal" title="Read the proposal and answer its survey" className={`${go} text-[var(--primary)]`}>{vote === null ? 'See the plan' : vote === 'Yes' ? 'Tell them what you like' : 'Tell them what you’d change'} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </Card>
 
-          <Card rgb="70,179,179" icon={GraduationCap} tag="Learning Academy" said="Nobody taught me." title="Learn it your way" className="col-span-2 sm:col-span-1">
+          <Card rgb="70,179,179" icon={GraduationCap} tag="Learning Academy" said="Nobody taught me." does="teach" title="Learn it your way" className="col-span-2 sm:col-span-1">
             <div className="mt-1 flex flex-wrap gap-1.5">
               {LEVELS.map((l, i) => <button key={l.name} type="button" title={`Read it at ${l.name} level`} aria-pressed={level === i} onClick={() => setLevel(i)} className={pill(level === i)}>{l.name}</button>)}
             </div>
@@ -129,14 +154,14 @@ export function YourTurn() {
             <Link href="/learn" title="Free lessons on food, water and energy" className={`${go} text-[var(--primary)]`}>More lessons <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </Card>
 
-          <Card rgb="180,138,214" icon={Landmark} tag="Meetings" said="Nobody told me there was a meeting." title="Find the room" className="col-span-2">
+          <Card rgb="180,138,214" icon={Landmark} tag="Meetings" said="Nobody told me there was a meeting." does="tell you" title="Find the room" className="col-span-2">
             <p className="mb-3 text-sm text-[var(--muted-foreground)]">Town boards, councils, school boards. Meetings are added by members: when they are and how to join.</p>
             <PlaceSearch placeholder="Type your town" />
           </Card>
 
           {ROOMS.map((r) => (
             <Link key={r.href} href={r.href} title={r.line} className={r.wide ? 'col-span-2 lg:col-span-3' : ''}>
-              <Card rgb={r.rgb} icon={r.icon} tag={r.tag} said={r.said} title={r.title} className="h-full">
+              <Card rgb={r.rgb} icon={r.icon} tag={r.tag} said={r.said} does={r.does} title={r.title} className="h-full">
                 <p className="text-sm leading-snug text-[var(--muted-foreground)]">{r.line}</p>
               </Card>
             </Link>
