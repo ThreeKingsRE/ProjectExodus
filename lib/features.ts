@@ -19,5 +19,5 @@ export function isLinkLive(href: string): boolean {
   return !/^\/(products|shipping|vendors|marketplace|returns)(?=$|[/?#])/.test(href)
 }
 
-/** The new home page tour and its first-timer question. Preview builds and local development only until it goes live. */
-export const HOME_TOUR_ON = process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+/** The new home page tour and its first-timer question. */
+export const HOME_TOUR_ON = true

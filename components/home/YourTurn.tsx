@@ -1,7 +1,7 @@
 'use client'
 
 // The home page tour below the hero: start from what people actually say, then let the
-// visitor try four small things. Preview builds only for now (see app/page.tsx).
+// visitor try four small things. Switched by HOME_TOUR_ON (lib/features.ts).
 // The question card saves to a survey (app/api/community-question); the other taps are not saved.
 
 import { useEffect, useRef, useState } from 'react'
